@@ -21,9 +21,10 @@ Pencatat keuangan pribadi yang bisa dipasang ke layar utama HP dan dipakai tanpa
 - `index.html`: aplikasinya
 - `sw.js`: service worker yang menyimpan aplikasi supaya bisa dibuka offline
 - `manifest.webmanifest`: nama, ikon, dan warna saat dipasang ke layar utama
-- `icons/`: logo aplikasi
+- `icons/`: logo aplikasi, dan `icons/ui/` berisi set ikon
+- `CHANGELOG.md`: daftar perubahan
 - `splash/`: layar pembuka saat aplikasi dibuka di iPhone
-- `fonts/`: huruf Plus Jakarta Sans (disimpan lokal, tidak butuh internet)
+- `fonts/`: huruf Fraunces dan DM Sans (disimpan lokal, tidak butuh internet)
 
 ## Pasang di GitHub Pages
 

@@ -1,10 +1,10 @@
 // Ganti angka versi setiap kali kamu mengubah file aplikasi, supaya HP mengambil versi terbaru.
-const VERSION = 'dompetku-v9';
+const VERSION = 'dompetku-v14';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png',
-  './fonts/jakarta-400.woff2', './fonts/jakarta-500.woff2', './fonts/jakarta-600.woff2',
-  './fonts/jakarta-700.woff2', './fonts/jakarta-800.woff2'
+  './fonts/fraunces.woff2', './fonts/dmsans.woff2',
+  './icons/ui/payday.png', './icons/ui/bills.png', './icons/ui/budget.png', './icons/ui/goals.png', './icons/ui/cats.png', './icons/ui/wallet.png', './icons/ui/tx.png', './icons/ui/dash.png', './icons/ui/ov.png', './icons/ui/acct.png', './icons/ui/set.png'
 ];
 
 // Ambil langsung dari server (bukan cache browser), supaya yang tersimpan benar-benar versi terbaru.
