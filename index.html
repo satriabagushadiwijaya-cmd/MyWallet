@@ -1052,7 +1052,7 @@ function sparkleAt(r) {
 }
 
 // 3D icon tiles from the icon set, plus matching CSS tiles for actions that have no artwork
-const T = n => `<img class="uic" src="icons/ui/${n}.png" alt="" draggable="false">`;
+const T = n => `<img class="uic" src="icons/ui/${n}.png" alt="" draggable="false" onerror="this.style.visibility='hidden'">`;
 const CT = ic => `<span class="ctile">${ic}</span>`;
 const NAVI = {tx: T('tx'), dash: T('dash'), ov: T('ov'), acct: T('acct'), set: T('set')};
 /* ---------- shared pieces ---------- */

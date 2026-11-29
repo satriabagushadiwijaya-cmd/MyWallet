@@ -1,5 +1,5 @@
 // Ganti angka versi setiap kali kamu mengubah file aplikasi, supaya HP mengambil versi terbaru.
-const VERSION = 'dompetku-v14';
+const VERSION = 'dompetku-v15';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png',
@@ -9,8 +9,9 @@ const FILES = [
 
 // Ambil langsung dari server (bukan cache browser), supaya yang tersimpan benar-benar versi terbaru.
 self.addEventListener('install', e => {
+  // Simpan satu per satu: kalau ada file yang belum ter-upload, aplikasi tetap terpasang.
   e.waitUntil(caches.open(VERSION)
-    .then(c => c.addAll(FILES.map(u => new Request(u, {cache: 'reload'}))))
+    .then(c => Promise.allSettled(FILES.map(u => fetch(new Request(u, {cache: 'reload'})).then(r => { if (r.ok) return c.put(u, r); throw new Error(u); }))))
     .then(() => self.skipWaiting()));
 });
 
