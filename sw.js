@@ -1,5 +1,5 @@
 // Ganti angka versi setiap kali kamu mengubah file aplikasi, supaya HP mengambil versi terbaru.
-const VERSION = 'dompetku-v21';
+const VERSION = 'dompetku-v22';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png'];
 
 // Ambil langsung dari server (bukan cache browser), supaya yang tersimpan benar-benar versi terbaru.

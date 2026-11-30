@@ -948,6 +948,24 @@ nav.bottom button.on span{color:var(--sage);font-weight:700}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .ob-links button[data-ob=start]{color:var(--muted)}
 .hx{position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+
+/* wallet filter */
+button.wpill{font:inherit;font-weight:700;font-size:16px;color:var(--text);cursor:pointer}
+.wpill.has{padding:0 8px 0 7px;gap:4px}
+.wpill.has span{display:none}
+.wt.xs{width:26px;height:26px;border-radius:8px;font-size:8.5px;flex:none}
+.wt.xs svg{width:60%;height:60%}
+.wt.sm2{width:42px;height:42px;border-radius:13px;font-size:12px}
+.wp-list{display:flex;flex-direction:column;gap:6px}
+.wp-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:18px;background:var(--surface-2);border:2px solid transparent;transition:transform .45s var(--spring),border-color .2s,background .2s}
+.wp-row:active{transform:scale(.97);transition-duration:.1s}
+.wp-row.on{border-color:var(--sage);background:var(--sage-soft)}
+.wp-mid{flex:1;min-width:0;display:flex;flex-direction:column}
+.wp-mid b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-mid span{font-size:12.5px;color:var(--muted)}
+.wp-bal{font-weight:700;font-size:14.5px;white-space:nowrap}
+.wp-ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--sage);transform:scale(0);transition:transform .45s var(--spring);flex:none}
+.wp-row.on .wp-ck{transform:scale(1)}
 </style>
 </head>
 <body>
@@ -1177,7 +1195,9 @@ function haptic(kind = 'light') {
     hapticEl.innerHTML = '<input type="checkbox" switch tabindex="-1">';
     document.body.appendChild(hapticEl);
   }
+  const ae = document.activeElement;
   hapticEl.click();
+  if (ae && ae !== document.activeElement && ae.matches && ae.matches('input, textarea, select')) { try { ae.focus({preventScroll: true}); } catch {} }
 }
 function feel(kind) {
   if (kind === 'success') { SFX.success(); haptic('success'); }
@@ -1188,7 +1208,8 @@ function feel(kind) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('.hx')) return;
-  const t = e.target.closest('button, [data-act], .item, label.set-row, .mchip, input[type=checkbox], select, .tb');
+  if (e.target.closest('select, textarea, input:not([type=checkbox])')) return;
+  const t = e.target.closest('button, [data-act], .item, label.set-row, .mchip, input[type=checkbox], .tb');
   if (!t) return;
   const now = performance.now(); if (now - lastTap < 60) return; lastTap = now;
   if (t.classList.contains('tb')) return feel('warn');
@@ -1247,9 +1268,23 @@ function calendar() {
 }
 
 function walletPill() {
-  const name = ui.wallet === 'all' ? 'Semua' : (wal(ui.wallet)?.name || 'Semua');
-  return `<label class="wpill"><span>${esc(name)}</span>${I.down}<select data-act="wallet" aria-label="Pilih dompet"><option value="all">Semua</option>${S.wallets.map(w => `<option value="${w.id}" ${ui.wallet === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></label>`;
+  const w = ui.wallet === 'all' ? null : wal(ui.wallet);
+  if (!w && ui.wallet !== 'all') ui.wallet = 'all';
+  return `<button class="wpill ${w ? 'has' : ''}" data-act="pickwallet" aria-label="Pilih dompet">${w ? walletTile(w, 'xs') : ''}<span>${esc(w ? w.name : 'Semua')}</span>${I.down}</button>`;
 }
+function walletPicker() {
+  const row = (id, tile, name, sub, bal) => `<button class="wp-row ${ui.wallet === id ? 'on' : ''}" data-w="${id}">${tile}<span class="wp-mid"><b>${esc(name)}</b><span>${sub}</span></span><span class="wp-bal num">${bal}</span><span class="wp-ck">${I.check}</span></button>`;
+  const cur = ymOf(today());
+  sheet(`<h3>Tampilkan dompet</h3><p class="muted" style="margin:-6px 0 10px;font-size:14px">Saldo, daftar transaksi, dan ringkasan akan disaring sesuai pilihan.</p>
+    <div class="wp-list">
+      ${row('all', `<span class="wt ln sm2">${LI.grid4}</span>`, 'Semua dompet', `${S.wallets.length} dompet`, rp(totalBalance(), 'bal'))}
+      ${S.wallets.map(w => { const n = txIn(cur, w.id).length; return row(w.id, walletTile(w, 'sm2'), w.name, `${WTYPES[w.type].label} · ${n} transaksi bulan ini`, rp(walletBalance(w), 'bal')); }).join('')}
+    </div>
+    <button class="btn sec" data-act="go" data-tab="acct" data-acct="wallet" style="margin-top:14px">Kelola dompet</button>`, root => {
+    root.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { ui.wallet = b.dataset.w; dismissSheet(); render(); });
+  });
+}
+
 function txRow(t) {
   let av, title, sub, amt, cls;
   const hide = hideNow();
@@ -2824,6 +2859,7 @@ document.addEventListener('click', e => {
   else if (a === 'editasset') assetSheet(S.assets.find(x => x.id === b.dataset.id));
   else if (a === 'editdebt') debtSheet(S.debts.find(x => x.id === b.dataset.id));
   else if (a === 'payday') paydaySheet();
+  else if (a === 'pickwallet') walletPicker();
   else if (a === 'haptic') { S.settings.noHaptic = !S.settings.noHaptic; persist(); render(); if (!S.settings.noHaptic) haptic(); }
   else if (a === 'sound') { S.settings.noSound = !S.settings.noSound; persist(); render(); if (!S.settings.noSound) SFX.success(); }
   else if (a === 'tutorial') onboarding(true);

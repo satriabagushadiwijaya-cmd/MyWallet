@@ -1,5 +1,10 @@
 # Catatan perubahan Dompetku
 
+## v22
+
+- Tombol pilih dompet (Semua) di kanan atas diperbaiki: sekarang membuka daftar dompet lengkap dengan logo, saldo, dan jumlah transaksi bulan ini.
+- Getaran tidak lagi mengganggu kolom isian dan pilihan.
+
 ## v21 (Android)
 
 - Tombol atau gestur kembali di Android menutup lembar dan popup, lalu kembali ke Transaksi, baru keluar aplikasi.
