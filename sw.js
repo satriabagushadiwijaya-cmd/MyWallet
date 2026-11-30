@@ -1,5 +1,5 @@
 // Ganti angka versi setiap kali kamu mengubah file aplikasi, supaya HP mengambil versi terbaru.
-const VERSION = 'dompetku-v19';
+const VERSION = 'dompetku-v21';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png'];
 
 // Ambil langsung dari server (bukan cache browser), supaya yang tersimpan benar-benar versi terbaru.
@@ -24,7 +24,8 @@ self.addEventListener('fetch', e => {
 
   // Halaman utama: langsung tampilkan yang tersimpan (cepat dan jalan offline),
   // sambil diam-diam mengambil versi terbaru untuk pembukaan berikutnya.
-  if (req.mode === 'navigate') {
+  const path = new URL(req.url).pathname, scopePath = new URL(self.registration.scope).pathname;
+  if (req.mode === 'navigate' && (path === scopePath || path === scopePath + 'index.html')) {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);
       const cached = await cache.match('./index.html') || await cache.match('./');

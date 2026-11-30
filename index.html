@@ -198,7 +198,7 @@ svg text{font-family:inherit}
 .tpl button{flex:none;padding:8px 12px;border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:600;white-space:nowrap}
 .set-row.check{cursor:pointer;border-top:0;margin-top:8px;background:var(--surface-2);border-radius:16px;padding:10px 12px}
 .set-row.check .ic{background:var(--surface)}
-.set-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--sage);flex:none}
+.set-row input[type=checkbox]:not([switch]){width:22px;height:22px;accent-color:var(--sage);flex:none}
 .prog i{border-radius:99px}
 .prog.budget{position:relative;overflow:visible}
 .prog.budget b{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;background:var(--muted);border-radius:2px;opacity:.7}
@@ -692,10 +692,10 @@ nav.bottom button.pop svg{animation:pop .5s var(--spring)}
 }
 
 /* checkbox with a pop */
-input[type=checkbox]{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .45s var(--spring)}
-input[type=checkbox]::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0);margin-top:-3px;transition:transform .4s var(--spring)}
-input[type=checkbox]:checked{background:var(--sage);border-color:var(--sage);animation:pop .45s var(--spring)}
-input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
+input[type=checkbox]:not([switch]){-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .45s var(--spring)}
+input[type=checkbox]:not([switch])::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0);margin-top:-3px;transition:transform .4s var(--spring)}
+input[type=checkbox]:not([switch]):checked{background:var(--sage);border-color:var(--sage);animation:pop .45s var(--spring)}
+input[type=checkbox]:not([switch]):checked::after{transform:rotate(-45deg) scale(1)}
 .switch{transition:background .3s var(--ease)}
 .switch::after{transition:transform .5s var(--spring),background .25s}
 .task.done .ck,.goal .paybtn{animation:none}
@@ -947,6 +947,7 @@ nav.bottom button.on span{color:var(--sage);font-weight:700}
 @keyframes shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .ob-links button[data-ob=start]{color:var(--muted)}
+.hx{position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1140,7 +1141,62 @@ function illo(kind) {
 }
 const SAFE_ILLU = `<svg class="illo-safe" viewBox="0 0 96 86" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="10" width="56" height="52" rx="10" stroke-width="2" opacity=".95"/><path d="M30 24h56M44 5v10M72 5v10" stroke-width="2" opacity=".95"/><path d="M42 36h4M56 36h4M70 36h4M42 47h4M56 47h4" stroke-width="2.4" opacity=".7"/><g class="bob"><circle cx="28" cy="58" r="17" stroke-width="2" fill="rgba(255,255,255,.12)"/><path d="M21 58l5 5 9-10" stroke-width="2.4"/></g></svg>`;
 // small sparkle burst, used when something gets done
-function sparkleAt(r) {
+/* ---------- touch feel: haptics + soft sounds ---------- */
+let actx = null, hapticEl = null, lastTap = 0;
+function audio() {
+  if (S.settings.noSound) return null;
+  if (!actx) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {}
+    actx = new C();
+  }
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function tone(freq, dur, type = 'sine', vol = .05, when = 0, glide) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .03);
+}
+const SFX = {
+  tap: () => tone(1500, .04, 'sine', .022, 0, 950),
+  toggle: () => tone(820, .05, 'triangle', .035, 0, 1250),
+  success: () => { tone(660, .12, 'sine', .05); tone(990, .2, 'sine', .045, .07); },
+  achieve: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .38, 'sine', .045, i * .09)); tone(2093, .55, 'triangle', .012, .38); },
+  warn: () => tone(240, .18, 'sine', .055, 0, 170),
+};
+// Android: vibrate. iPhone (iOS 18+): toggling a native switch gives a system tap.
+function haptic(kind = 'light') {
+  if (S.settings.noHaptic) return;
+  if (navigator.vibrate) { try { navigator.vibrate(kind === 'success' ? [14, 60, 22] : kind === 'warn' ? [30, 45, 30] : kind === 'toggle' ? 14 : 10); } catch {} return; }
+  if (!isIOS()) return;
+  if (!hapticEl) {
+    hapticEl = document.createElement('label'); hapticEl.className = 'hx'; hapticEl.setAttribute('aria-hidden', 'true');
+    hapticEl.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+    document.body.appendChild(hapticEl);
+  }
+  hapticEl.click();
+}
+function feel(kind) {
+  if (kind === 'success') { SFX.success(); haptic('success'); }
+  else if (kind === 'achieve') { SFX.achieve(); haptic('success'); }
+  else if (kind === 'warn') { SFX.warn(); haptic('warn'); }
+  else if (kind === 'toggle') { SFX.toggle(); haptic('toggle'); }
+  else { SFX.tap(); haptic(); }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('.hx')) return;
+  const t = e.target.closest('button, [data-act], .item, label.set-row, .mchip, input[type=checkbox], select, .tb');
+  if (!t) return;
+  const now = performance.now(); if (now - lastTap < 60) return; lastTap = now;
+  if (t.classList.contains('tb')) return feel('warn');
+  if (t.matches('input[type=checkbox], .seg button, .tog button, .bk-seg button, .ranges button, .modes button') || t.querySelector('.switch')) return feel('toggle');
+  feel('tap');
+}, true);
+function sparkleAt(r, quiet) {
+  if (!quiet) feel('success');
   if (!r || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const x = r.width ? r.left + r.width / 2 : innerWidth / 2, y = r.height ? r.top + r.height / 2 : innerHeight * .6;
   const el = document.createElement('div'); el.className = 'spk'; el.style.left = x + 'px'; el.style.top = y + 'px';
@@ -1510,6 +1566,8 @@ function viewSet() {
     <div class="sgroup">
       ${row('hide', CT(LI.lock), 'Sembunyikan saldo di Transaksi', 'Juga di Dashboard dan Ringkasan. Pemasukan dan pengeluaran tetap terlihat', `<span class="switch ${S.settings.hideTx ? 'on' : ''}" role="switch" aria-checked="${!!S.settings.hideTx}"></span>`, 'data-k="tx"')}
       ${row('hide', CT(LI.wallet), 'Sembunyikan saldo di Akun', 'Saldo dompet, kekayaan bersih, dan aset', `<span class="switch ${S.settings.hideAcct ? 'on' : ''}" role="switch" aria-checked="${!!S.settings.hideAcct}"></span>`, 'data-k="acct"')}
+      ${row('haptic', CT(LI.phone), 'Getaran saat ditekan', 'Sentuhan halus setiap mengetuk tombol', `<span class="switch ${S.settings.noHaptic ? '' : 'on'}" role="switch" aria-checked="${!S.settings.noHaptic}"></span>`)}
+      ${row('sound', CT(LI.contrast), 'Suara', isIOS() ? 'Bunyi lembut saat mengetuk dan menyimpan. Ikut mode senyap HP' : 'Bunyi lembut saat mengetuk dan menyimpan. Mengikuti volume media HP', `<span class="switch ${S.settings.noSound ? '' : 'on'}" role="switch" aria-checked="${!S.settings.noSound}"></span>`)}
       <div class="set-row" style="cursor:default"><span class="ic">${CT(LI.contrast)}</span><span class="mid"><b>Tema</b><div class="seg" style="margin-top:8px">${[['auto','Otomatis'],['light','Terang'],['dark','Gelap']].map(([k, l]) => `<button class="${theme === k ? 'on' : ''}" data-act="theme" data-k="${k}">${l}</button>`).join('')}</div></span></div>
     </div>
     <div class="set-title">Privasi & Data</div>
@@ -1546,6 +1604,7 @@ function render() {
   $('#fab').style.display = ui.tab === 'tx' || (ui.tab === 'acct' && ui.acct !== 'net') ? '' : 'none';
   const mc = $('#mchips'); if (mc) { const on = mc.querySelector('.on'); if (on) mc.scrollLeft = on.offsetLeft + on.offsetWidth - mc.clientWidth + 24; }
   const q = $('#q'); if (q) q.addEventListener('input', e => { ui.query = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); });
+  if (typeof syncBack === 'function') { clearTimeout(syncBack.t); syncBack.t = setTimeout(syncBack, 120); }
 }
 
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
@@ -2066,7 +2125,9 @@ async function installSheet() {
   let body;
   if (isIOS() && !isIOSSafari()) body = `<p class="muted" style="margin:0">Di iPhone, aplikasi web hanya bisa dipasang lewat <b>Safari</b>.</p><ol class="steps"><li><span>Salin alamat halaman ini.</span></li><li><span>Buka <b>Safari</b>, tempel alamatnya, lalu buka.</span></li><li><span>Ikuti langkah pemasangan yang muncul di sana.</span></li></ol><button class="btn" id="cp-url">Salin alamat</button>`;
   else if (isIOS()) body = `<ol class="steps"><li><span>Ketuk tombol <span class="kbd">${SHARE_ICON} Bagikan</span> di bilah bawah Safari. Kalau bilahnya tersembunyi, ketuk dulu bagian bawah layar.</span></li><li><span>Gulir ke bawah, pilih <span class="kbd">Tambah ke Layar Utama</span>.</span></li><li><span>Pastikan <b>Buka sebagai Aplikasi Web</b> menyala jika pilihan itu muncul, lalu ketuk <span class="kbd">Tambah</span>.</span></li><li><span>Tutup Safari dan buka <b>Dompetku</b> dari ikonnya di layar utama.</span></li></ol>`;
-  else body = `<ol class="steps"><li><span>Ketuk menu <span class="kbd">⋮</span> di pojok kanan atas Chrome.</span></li><li><span>Pilih <span class="kbd">Instal aplikasi</span> atau <span class="kbd">Tambahkan ke layar utama</span>.</span></li><li><span>Ketuk <span class="kbd">Instal</span>, lalu buka Dompetku dari layar utama.</span></li></ol>`;
+  else if (/SamsungBrowser/i.test(navigator.userAgent)) body = `<ol class="steps"><li><span>Ketuk menu <span class="kbd">≡</span> di bilah bawah Samsung Internet.</span></li><li><span>Pilih <span class="kbd">Tambahkan halaman ke</span>, lalu <span class="kbd">Layar Awal</span>.</span></li><li><span>Ketuk <span class="kbd">Tambah</span>, lalu buka Dompetku dari layar awal.</span></li></ol>`;
+  else if (/Firefox/i.test(navigator.userAgent)) body = `<ol class="steps"><li><span>Ketuk menu <span class="kbd">⋮</span> di Firefox.</span></li><li><span>Pilih <span class="kbd">Instal</span> atau <span class="kbd">Tambahkan ke layar beranda</span>.</span></li><li><span>Buka Dompetku dari layar beranda.</span></li></ol>`;
+  else body = `<ol class="steps"><li><span>Ketuk menu <span class="kbd">⋮</span> di pojok kanan atas Chrome.</span></li><li><span>Pilih <span class="kbd">Instal aplikasi</span> atau <span class="kbd">Tambahkan ke layar utama</span>.</span></li><li><span>Ketuk <span class="kbd">Instal</span>, lalu buka Dompetku dari layar utama atau laci aplikasi.</span></li></ol><p class="muted" style="font-size:13px;margin:10px 2px 0">Tips: setelah terpasang, tekan lama ikon Dompetku untuk pintasan cepat Catat pengeluaran dan Catat pemasukan.</p>`;
   sheet(`<div style="display:flex;align-items:center;gap:14px;margin-bottom:6px"><img src="icons/icon-192.png" alt="" style="width:56px;height:56px;border-radius:13px"><div><h3 style="margin:0">Pasang Dompetku</h3><div class="muted" style="font-size:13.5px">Gratis, tanpa App Store</div></div></div>${body}${warn}`, root => {
     const cp = root.querySelector('#cp-url'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast('Alamat disalin'); } catch { toast(location.href); } };
   });
@@ -2375,7 +2436,7 @@ function showNextAch() {
   el.className = 'ach-pop';
   el.innerHTML = `<div class="ach-card" role="dialog" aria-label="Pencapaian baru"><div class="ach-glow"></div>${medal(a)}<div class="eyebrow" style="margin-top:16px">Pencapaian baru</div><h3>${a.n}</h3><p>${a.d}. ${pickAffirm(true)}</p><button class="btn">Mantap</button></div>`;
   document.body.appendChild(el);
-  setTimeout(() => sparkleAt(el.querySelector('.medal').getBoundingClientRect()), 280);
+  feel('achieve'); setTimeout(() => sparkleAt(el.querySelector('.medal').getBoundingClientRect(), true), 280);
   const close = () => { el.classList.add('out'); setTimeout(() => { el.remove(); achBusy = false; showNextAch(); }, 260); };
   el.querySelector('.btn').onclick = close;
   el.addEventListener('click', e => { if (e.target === el) close(); });
@@ -2407,6 +2468,7 @@ function affirmFor(t, before, after) {
   return {title:'Tercatat', text:pickAffirm()};
 }
 function affirm(a) {
+  if (a.tone === 'warn') setTimeout(() => feel('warn'), 120);
   document.querySelectorAll('.affirm').forEach(x => x.remove());
   const el = document.createElement('div');
   el.className = 'affirm' + (a.tone === 'warn' ? ' warn' : '');
@@ -2628,6 +2690,28 @@ function tourDone() {
   el.querySelector('.btn').onclick = () => { el.classList.add('out'); setTimeout(() => { el.remove(); ui.tab = 'tx'; render(); }, 250); };
 }
 
+/* ---------- back button (Android) ---------- */
+let backGuard = false, ignorePop = false;
+const backable = () => !!($('#layer .sheet') || document.querySelector('.ach-pop, .ob, .tour') || ui.tab !== 'tx');
+function syncBack() {
+  const need = backable();
+  if (need && !backGuard) { try { history.pushState({dk: 1}, ''); backGuard = true; } catch {} }
+  else if (!need && backGuard) { backGuard = false; ignorePop = true; history.back(); }
+}
+addEventListener('popstate', () => {
+  if (ignorePop) { ignorePop = false; return; }
+  backGuard = false;
+  const pop = document.querySelector('.ach-pop .btn');
+  if (pop) pop.click();
+  else if (document.querySelector('.tour')) endTour();
+  else if (document.querySelector('.ob')) { const sk = document.querySelector('.ob-skip'); if (sk && sk.style.visibility !== 'hidden') sk.click(); else document.querySelector('.ob [data-ob=start]')?.click(); }
+  else if ($('#layer .sheet')) dismissSheet();
+  else if (ui.tab !== 'tx') { ui.tab = 'tx'; render(); scrollTo(0, 0); }
+  setTimeout(syncBack, 350);
+});
+new MutationObserver(() => { clearTimeout(syncBack.t); syncBack.t = setTimeout(syncBack, 120); }).observe(document.body, {childList: true});
+new MutationObserver(() => { clearTimeout(syncBack.t); syncBack.t = setTimeout(syncBack, 120); }).observe($('#layer'), {childList: true});
+
 function paydaySheet() {
   sheet(`<h3>Tanggal uang masuk</h3><p class="muted" style="margin:0 0 6px">Gajian, kiriman orang tua, atau beasiswa. Batas belanja harian dibagi rata sampai tanggal ini.</p>
     <div class="cats" style="grid-template-columns:repeat(7,1fr)">${Array.from({length:28},(_,i)=>i+1).map(n => `<button class="${S.settings.payday===n?'on':''}" data-n="${n}" style="padding:10px 0;font-size:14px">${n}</button>`).join('')}</div>`, root => {
@@ -2740,6 +2824,8 @@ document.addEventListener('click', e => {
   else if (a === 'editasset') assetSheet(S.assets.find(x => x.id === b.dataset.id));
   else if (a === 'editdebt') debtSheet(S.debts.find(x => x.id === b.dataset.id));
   else if (a === 'payday') paydaySheet();
+  else if (a === 'haptic') { S.settings.noHaptic = !S.settings.noHaptic; persist(); render(); if (!S.settings.noHaptic) haptic(); }
+  else if (a === 'sound') { S.settings.noSound = !S.settings.noSound; persist(); render(); if (!S.settings.noSound) SFX.success(); }
   else if (a === 'tutorial') onboarding(true);
   else if (a === 'tour') startTour();
   else if (a === 'achs') achSheet();
@@ -2782,7 +2868,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { if (e.target.dataset.act === 'wallet') { ui.wallet = e.target.value; render(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') dismissSheet(); });
-document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.checked) sparkleAt(t.getBoundingClientRect()); });
+document.addEventListener('change', e => { const t = e.target; if (t.type === 'checkbox' && t.checked && !t.closest('.hx')) sparkleAt(t.getBoundingClientRect(), true); });
 $('#fab').onclick = () => {
   if (ui.tab === 'acct' && ui.acct === 'wallet') walletSheet();
   else if (ui.tab === 'acct' && ui.acct === 'asset') assetSheet();
@@ -2799,6 +2885,13 @@ if (!S.ach) { S.ach = {}; setTimeout(() => checkAch(true), 0); }
 autoBills();
 render();
 maybeOnboard();
+(() => {
+  const q = new URLSearchParams(location.search), aksi = q.get('aksi'), tab = q.get('tab');
+  if (!aksi && !tab) return;
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  if (tab && ['tx', 'dash', 'ov', 'acct', 'set'].includes(tab)) { ui.tab = tab; render(); }
+  if (aksi === 'keluar' || aksi === 'masuk') setTimeout(() => { if (!document.querySelector('.ob')) txSheet(null, aksi === 'masuk' ? 'income' : 'expense'); }, 500);
+})();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').then(reg => {
     reg.addEventListener('updatefound', () => {

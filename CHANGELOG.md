@@ -1,5 +1,19 @@
 # Catatan perubahan Dompetku
 
+## v21 (Android)
+
+- Tombol atau gestur kembali di Android menutup lembar dan popup, lalu kembali ke Transaksi, baru keluar aplikasi.
+- Pintasan saat ikon ditekan lama: Catat pengeluaran, Catat pemasukan, Ringkasan bulan ini.
+- Pola getaran lebih terasa di HP Android.
+- Panduan pasang untuk Chrome, Samsung Internet, dan Firefox.
+- Keterangan suara menyesuaikan: di Android mengikuti volume media.
+
+## v20
+
+- Getaran halus saat menekan tombol (iPhone dengan iOS 18 ke atas, dan Android).
+- Suara lembut: ketukan, simpan, pencapaian, dan peringatan budget. Ikut mode senyap HP.
+- Keduanya bisa dimatikan di Atur, Tampilan.
+
 ## v19
 
 - Kembali memakai susunan folder (icons, splash, fonts) seperti v15, dengan semua fitur v16 sampai v18: tutorial pengenalan, tur interaktif, dan judul yang tidak terpotong.
