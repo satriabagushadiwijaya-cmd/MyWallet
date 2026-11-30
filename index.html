@@ -966,6 +966,54 @@ button.wpill{font:inherit;font-weight:700;font-size:16px;color:var(--text);curso
 .wp-bal{font-weight:700;font-size:14.5px;white-space:nowrap}
 .wp-ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--sage);transform:scale(0);transition:transform .45s var(--spring);flex:none}
 .wp-row.on .wp-ck{transform:scale(1)}
+
+.fchip{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:8px 8px 8px 10px;border-radius:16px;background:var(--sage-soft);font-size:13.5px}
+.fchip>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fchip button{flex:none;font-weight:700;font-size:13px;color:var(--sage);padding:6px 10px;border-radius:11px;background:var(--surface)}
+.cal-ev{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:var(--surface-2);margin-top:8px}
+.cal-ev b{font-size:15px}.cal-ev span{font-size:13px;color:var(--muted)}
+.rm-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.rm-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rm-mid b{font-size:15px}.rm-mid span{font-size:12.5px;color:var(--muted)}
+.rm-ok{font-size:11.5px;font-weight:700;color:var(--sage)}
+.rm-time{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.rm-time input{font:inherit;font-size:15px;padding:4px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+.rm-btns{display:flex;gap:6px;flex:none}
+.rm-btns button,.rm-btns a{width:40px;height:40px;border-radius:12px;background:var(--sage-soft);color:var(--sage);display:grid;place-items:center;font-weight:800;font-size:16px;text-decoration:none}
+.rm-btns svg{width:19px;height:19px}
+.wchips small{font-size:11.5px;font-weight:600}
+
+/* companion */
+.buddy{position:fixed;left:max(14px,calc(50% - 246px));bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:21;pointer-events:none}
+.buddy[hidden]{display:none}
+body:has(.ob) .buddy,body:has(.tour) .buddy,body:has(#layer .sheet) .buddy{display:none}
+.bd-btn{pointer-events:auto;width:76px;height:76px;padding:0;background:none;animation:bdBob 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.bd-btn.jump{animation:bdJump .7s var(--spring)}
+.bd-btn.shake{animation:bdShake .5s ease-in-out}
+.bd-svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.bd-eyes{transform-box:fill-box;transform-origin:center;animation:bdBlink 4.6s infinite}
+.bd-leaf{transform-box:fill-box;transform-origin:100% 100%;animation:bdLeaf 3s ease-in-out infinite}
+.bd-leaf.r{transform-origin:0 100%;animation-delay:.4s}
+.bd-z{animation:bdZ 2.4s ease-in-out infinite}
+.bd-bubble{position:absolute;left:8px;bottom:84px;width:max-content;max-width:min(250px,calc(100vw - 110px));padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--surface);color:var(--text);font-size:14px;line-height:1.4;box-shadow:var(--shadow-lg);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);opacity:0;transform:translateY(8px) scale(.92);transform-origin:0 100%;transition:opacity .25s,transform .45s var(--spring);pointer-events:none}
+.bd-bubble.on{opacity:1;transform:none}
+.bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd-pick{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 10px 14px;border-radius:20px;background:var(--surface-2);border:2px solid transparent;transition:transform .45s var(--spring),border-color .2s}
+.bd-pick:active{transform:scale(.96);transition-duration:.1s}
+.bd-pick.on{border-color:var(--sage);background:var(--sage-soft)}
+.bd-prev{width:78px;height:78px}
+.bd-pick.on .bd-prev{animation:bdBob 2.6s ease-in-out infinite}
+.bd-pick b{font-family:var(--serif);font-weight:560;font-size:17px}
+.bd-pick span:last-child{font-size:12px;color:var(--muted);line-height:1.35}
+.bd-mini{display:block;width:100%;height:100%;padding:2px}
+.rc-ic:has(.bd-mini),.set-row .ic:has(.bd-mini){background:var(--sage-soft)}
+@keyframes bdBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(.98,1.02)}}
+@keyframes bdJump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-18px) scale(.94,1.08)}60%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+@keyframes bdShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes bdBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bdLeaf{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes bdZ{0%{opacity:0;transform:translate(0,4px)}50%{opacity:1}100%{opacity:0;transform:translate(4px,-8px)}}
+@media (prefers-reduced-motion:reduce){.bd-btn,.bd-eyes,.bd-leaf,.bd-z,.bd-pick.on .bd-prev{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1048,6 +1096,7 @@ function walletBalance(w) {
     if (t.type === 'income' && t.walletId === w.id) b += t.amount;
     if (t.type === 'expense' && t.walletId === w.id) b -= t.amount;
     if (t.type === 'adjust' && t.walletId === w.id) b += t.amount;
+    if (t.type === 'save' && t.walletId === w.id) b -= t.amount;
     if (t.type === 'transfer') { if (t.walletId === w.id) b -= t.amount; if (t.toWalletId === w.id) b += t.amount; }
   }
   return b;
@@ -1057,10 +1106,12 @@ const txIn = (ym, wid = 'all') => S.tx.filter(t => ymOf(t.date) === ym && (wid =
 const sumType = (list, type) => list.filter(t => t.type === type).reduce((a, t) => a + t.amount, 0);
 const debtSum = kind => S.debts.filter(d => d.kind === kind && !d.paid).reduce((a, d) => a + d.amount, 0);
 const assetSum = () => S.assets.reduce((a, x) => a + (Number(x.value) || 0), 0);
-const netWorth = () => totalBalance() + assetSum() + debtSum('lent') - debtSum('borrowed');
+const savedMoved = (gid) => S.tx.filter(t => t.type === 'save' && (!gid || t.goalId === gid)).reduce((a, t) => a + t.amount, 0);
+const goalTotal = g => (Number(g.saved) || 0) + savedMoved(g.id);
+const netWorth = () => totalBalance() + savedMoved() + assetSum() + debtSum('lent') - debtSum('borrowed');
 function balanceOn(dayIso) { // total cash at end of a past day
   let b = totalBalance();
-  for (const t of S.tx) if (t.date > dayIso) { if (t.type === 'income' || t.type === 'adjust') b -= t.amount; if (t.type === 'expense') b += t.amount; }
+  for (const t of S.tx) if (t.date > dayIso) { if (t.type === 'income' || t.type === 'adjust') b -= t.amount; if (t.type === 'expense' || t.type === 'save') b += t.amount; }
   return b;
 }
 function nextPayday() {
@@ -1258,7 +1309,7 @@ function monthSheet(year) {
 function calendar() {
   const [y, m] = ui.month.split('-').map(Number);
   const first = new Date(y, m-1, 1).getDay(), n = new Date(y, m, 0).getDate();
-  const byDay = {}; txIn(ui.month).filter(t => t.type==='expense').forEach(t => byDay[t.date] = (byDay[t.date]||0) + t.amount);
+  const byDay = {}; txIn(ui.month, ui.wallet).filter(t => t.type==='expense').forEach(t => byDay[t.date] = (byDay[t.date]||0) + t.amount);
   const max = Math.max(1, ...Object.values(byDay));
   let cells = DAYS.map(d => `<div style="font-size:11px;color:var(--muted);text-align:center;font-weight:700">${d}</div>`).join('');
   for (let i = 0; i < first; i++) cells += '<div></div>';
@@ -1271,6 +1322,12 @@ function walletPill() {
   const w = ui.wallet === 'all' ? null : wal(ui.wallet);
   if (!w && ui.wallet !== 'all') ui.wallet = 'all';
   return `<button class="wpill ${w ? 'has' : ''}" data-act="pickwallet" aria-label="Pilih dompet">${w ? walletTile(w, 'xs') : ''}<span>${esc(w ? w.name : 'Semua')}</span>${I.down}</button>`;
+}
+
+function walletChip() {
+  if (ui.wallet === 'all' || !wal(ui.wallet)) return '';
+  const w = wal(ui.wallet), n = txIn(ui.month, w.id).length;
+  return `<div class="fchip">${walletTile(w, 'xs')}<span>Transaksi <b>${esc(w.name)}</b> · ${n} di ${ymLabel(ui.month)}</span><button data-act="clearwallet">Tampilkan semua</button></div>`;
 }
 function walletPicker() {
   const row = (id, tile, name, sub, bal) => `<button class="wp-row ${ui.wallet === id ? 'on' : ''}" data-w="${id}">${tile}<span class="wp-mid"><b>${esc(name)}</b><span>${sub}</span></span><span class="wp-bal num">${bal}</span><span class="wp-ck">${I.check}</span></button>`;
@@ -1291,6 +1348,10 @@ function txRow(t) {
   if (t.type === 'transfer') {
     av = `<div class="av ln">${LI.swap}</div>`; title = t.note || 'Transfer';
     sub = `${esc(wal(t.walletId)?.name||'?')} → ${esc(wal(t.toWalletId)?.name||'?')}`; amt = rp(t.amount, hide); cls = 'muted';
+  } else if (t.type === 'save') {
+    const g = S.goals.find(x => x.id === t.goalId);
+    av = `<div class="av" style="background:var(--sage-soft)">${esc(g ? g.emoji || '🐷' : '🐷')}</div>`; title = (t.amount > 0 ? 'Setor ke ' : 'Ambil dari ') + (g ? g.name : 'tabungan');
+    sub = 'Tabungan · ' + esc(wal(t.walletId)?.name || '?'); amt = (t.amount > 0 ? '→ ' : '+') + rp(Math.abs(t.amount), hide); cls = 'muted';
   } else if (t.type === 'adjust') {
     av = `<div class="av ln">${LI.scale}</div>`; title = 'Penyesuaian saldo';
     sub = esc(wal(t.walletId)?.name || '?'); amt = (t.amount > 0 ? '+' : '') + rp(t.amount, hide); cls = 'muted';
@@ -1320,7 +1381,7 @@ function viewTx() {
     .sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
   const inc = sumType(list, 'income'), exp = sumType(list, 'expense'), hide = hideNow();
   const groups = {}; shown.forEach(t => (groups[t.date] ||= []).push(t));
-  const soon = upcomingBills().some(x => x.due <= isoDay(new Date(Date.now() + 3 * 864e5)));
+  const soon = upcomingBills().some(x => x.due <= isoDay(new Date(Date.now() + 3 * 864e5))) || debtsDue(3).length > 0;
   return `<header class="top"><h1>Transaksi</h1>
       <button class="icon-btn" data-act="bills" aria-label="Tagihan">${I.bell}${soon ? '<i class="ping"></i>' : ''}</button>
       <button class="icon-btn" data-act="togglesearch" aria-label="Cari">${I.search}</button>
@@ -1339,6 +1400,8 @@ function viewTx() {
     </section>
     <div class="card quick5">${[['bills',T('bills'),'Tagihan'],['togglesearch',CT(LI.search),'Cari'],['cats',T('cats'),'Kategori'],['budgets',T('budget'),'Budget'],['goals',T('goals'),'Target']].map(([a, e, l]) => `<button data-act="${a}"><span class="ic">${e}</span>${l}</button>`).join('')}</div>
     ${dueSoonBanner()}
+    ${debtBanner()}
+    ${walletChip()}
     ${q && shown.length ? `<div class="muted" style="font-size:13px;margin:16px 4px 0">${shown.length} hasil di semua bulan · total keluar ${rp(sumType(shown, 'expense'), hide)}</div>` : ''}
     ${shown.length ? Object.keys(groups).map(d => {
       const net = groups[d].reduce((a, t) => a + (t.type === 'income' ? t.amount : t.type === 'expense' ? -t.amount : 0), 0);
@@ -1387,7 +1450,7 @@ function viewDash() {
   const pd = nextPayday();
   const billsDue = upcomingBills().reduce((a, x) => a + x.b.amount, 0);
   const saved = goalsSaved();
-  const free = totalBalance() - debtSum('borrowed') - billsDue - saved;
+  const free = totalBalance() - debtSum('borrowed') - billsDue - goalsBase();
   const allowance = Math.max(0, (free + spentToday) / pd.days);
   const pct = allowance ? Math.min(100, spentToday / allowance * 100) : 0;
   const left = allowance - spentToday;
@@ -1403,6 +1466,7 @@ function viewDash() {
       <div class="safe-bar"><div class="bar"><i style="width:${pct}%"></i></div><span class="num">${left < 0 ? 'Lewat ' + rp(-left, 'bal') : rp(spentToday, hide) + ' terpakai hari ini'}</span></div>
       <div class="tri"><div><small>Sampai gajian</small><b class="num">${rp(free, 'bal')}</b></div><div><small>Tagihan</small><b class="num">${rp(billsDue, hide)}</b></div><div><small>Untuk target</small><b class="num">${rp(saved, hide)}</b></div></div>
     </section>
+    ${S.settings.buddy === undefined ? rowCard('buddy', `<span class="bd-mini">${buddySVG('kepeng', 'happy')}</span>`, 'Pilih teman yang menemanimu', 'Kepeng, Tunas, Tetes, atau Kapas. Dia menyapa, mengingatkan, dan ikut senang saat kamu konsisten') : ''}
     ${healthCard()}
     ${S.tx.length ? achCard() : ''}
     ${planCard()}
@@ -1444,7 +1508,7 @@ function viewOv() {
   const vals = months.map(m => sumType(txIn(m, ui.wallet), 'expense')).filter(v => v > 0);
   const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
   const modes = [['stats', I.stats, 'Statistik'], ['report', LI.note, 'Rapor'], ['biz', I.shop, 'Usaha'], ['cal', I.cal, 'Kalender']];
-  return `<header class="top"><h1>Ringkasan</h1>${walletPill()}</header>${monthPicker()}
+  return `<header class="top"><h1>Ringkasan</h1>${walletPill()}</header>${monthPicker()}${walletChip()}
     <div class="modes">${modes.map(([k, ic, l]) => `<button class="${ui.ovMode === k ? 'on' : ''}" data-act="ov" data-m="${k}">${ic}${l}</button>`).join('')}</div>
     ${ui.ovMode === 'report' ? reportView() : ui.ovMode === 'biz' ? bizView() : ui.ovMode === 'cal' ? `<div class="card"><div class="head"><h2 class="h2b">Pengeluaran harian</h2><b class="num">${rp(e, hide)}</b></div>${calendar()}</div>` : `
     <div class="card"><div class="head"><h2 class="h2b">Tren belanja</h2><span class="avgpill num">Rerata ${short(avg)}/bln</span>
@@ -1553,7 +1617,7 @@ function viewAcct() {
       <div class="bignum num sm">${rp(totalBalance(), 'bal')}</div>
       <div class="cap">Total saldo tersedia · ${S.wallets.length} dompet</div>${rangeTabs()}${areaChart(series('bal'))}`;
     const cur = ymOf(today());
-    const change = w => { const l = txIn(cur, w.id); return l.reduce((a, t) => a + (t.type === 'income' && t.walletId === w.id ? t.amount : t.type === 'expense' && t.walletId === w.id ? -t.amount : t.type === 'adjust' && t.walletId === w.id ? t.amount : t.type === 'transfer' ? (t.toWalletId === w.id ? t.amount : t.walletId === w.id ? -t.amount : 0) : 0), 0); };
+    const change = w => { const l = txIn(cur, w.id); return l.reduce((a, t) => a + (t.type === 'income' && t.walletId === w.id ? t.amount : t.type === 'expense' && t.walletId === w.id ? -t.amount : t.type === 'adjust' && t.walletId === w.id ? t.amount : t.type === 'save' && t.walletId === w.id ? -t.amount : t.type === 'transfer' ? (t.toWalletId === w.id ? t.amount : t.walletId === w.id ? -t.amount : 0) : 0), 0); };
     const row = w => { const c = change(w); return `<button class="wrow" data-act="editwallet" data-id="${w.id}">${walletTile(w)}<span class="wn"><b>${esc(w.name)}</b><span>IDR <em>${WTYPES[w.type].label}</em></span></span><b class="wb num">${rp(walletBalance(w), 'bal')}</b><span class="wc num ${c > 0 ? 'pos' : c < 0 ? 'neg' : 'muted'}">${c ? (c > 0 ? '+' : '') + short(c) : '—'}</span></button>`; };
     const card = w => `<button class="wcard" data-act="editwallet" data-id="${w.id}">${walletTile(w)}<b>${esc(w.name)}</b><span class="num">${rp(walletBalance(w), 'bal')}</span></button>`;
     const groups = ui.wgroup === false ? [['', '', S.wallets]] : Object.entries(WTYPES).map(([k, t]) => [t.label, t.color, S.wallets.filter(w => w.type === k)]).filter(g => g[2].length);
@@ -1588,6 +1652,8 @@ function viewSet() {
   const row = (act, ic, t, s, right = I.chev, extra = '') => `<button class="set-row" data-act="${act}" ${extra}><span class="ic">${ic}</span><span class="mid"><b>${t}</b><div class="s">${s}</div></span>${right}</button>`;
   return `<header class="top center"><span class="hsp"></span><h1>Pengaturan</h1><span class="hsp"></span></header>
     <div class="sgroup">
+      ${row('buddy', `<span class="bd-mini">${S.settings.buddy ? buddySVG(S.settings.buddy, 'happy') : buddySVG('kepeng')}</span>`, 'Teman Dompetku', S.settings.buddy ? `${buddyName()} menemanimu` : 'Pilih teman yang menemanimu mencatat')}
+      ${row('reminders', CT(LI.cal), 'Pengingat & kalender', 'Catat harian, tagihan, dan gajian masuk ke kalender HP')}
       ${row('payday', T('payday'), 'Tanggal uang masuk', `Setiap tanggal ${S.settings.payday}`)}
       ${row('bills', T('bills'), 'Tagihan rutin', S.bills.length ? S.bills.length + ' tagihan tiap bulan' : 'Atur dan kelola pembayaran berulang')}
       ${row('plan', CT(LI.compass), 'Rencana keuangan', S.plan ? `${S.plan.split.join('/')} dari ${rp(planIncome())}` : 'Atur pembagian 50/30/20')}
@@ -1640,6 +1706,7 @@ function render() {
   const mc = $('#mchips'); if (mc) { const on = mc.querySelector('.on'); if (on) mc.scrollLeft = on.offsetLeft + on.offsetWidth - mc.clientWidth + 24; }
   const q = $('#q'); if (q) q.addEventListener('input', e => { ui.query = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); });
   if (typeof syncBack === 'function') { clearTimeout(syncBack.t); syncBack.t = setTimeout(syncBack, 120); }
+  if (typeof ensureBuddy === 'function') ensureBuddy();
 }
 
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
@@ -1723,6 +1790,7 @@ function frequentTx(type) {
 const catSpent = (cid, ym, skipId) => S.tx.filter(x => x.type === 'expense' && x.categoryId === cid && ymOf(x.date) === ym && x.id !== skipId).reduce((a, x) => a + x.amount, 0);
 function txSheet(existing, type = 'expense') {
   if (existing && existing.type === 'adjust') return adjustSheet(wal(existing.walletId), existing);
+  if (existing && existing.type === 'save') return saveTxSheet(existing);
   const t = existing ? {...existing} : {type, amount:0, walletId: ui.wallet !== 'all' ? ui.wallet : S.wallets[0]?.id, toWalletId: S.wallets[1]?.id, categoryId:null, note:'', biz:false, date: ui.month === ymOf(today()) ? today() : ui.month + '-01'};
   let amtText = t.amount ? t.amount.toLocaleString('id-ID') : '';
   const draw = () => {
@@ -1785,6 +1853,8 @@ function walletSheet(w) {
     <div class="field"><label for="w-n">Nama</label><input id="w-n" class="inp" placeholder="Misalnya: BRI, GoPay" value="${esc(x.name)}" maxlength="30"></div>
     <div class="field"><label>Jenis</label><div class="seg">${Object.entries(WTYPES).map(([k,t]) => `<button type="button" class="${x.type===k?'on':''}" data-wt="${k}">${t.emoji} ${t.label}</button>`).join('')}</div></div>
     <div class="field"><label for="w-b">${w ? 'Saldo awal (sebelum mulai dicatat)' : 'Saldo saat ini'}</label><input id="w-b" class="inp num" placeholder="Rp0" value="${x.initial ? Number(x.initial).toLocaleString('id-ID') : ''}"></div>
+    ${w ? `<div class="field"><label>Transaksi terakhir</label>${(() => { const l = S.tx.filter(t => t.walletId === w.id || t.toWalletId === w.id).sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 5); return l.length ? `<div class="list">${l.map(txRow).join('')}</div>` : '<div class="muted" style="font-size:14px">Belum ada transaksi di dompet ini.</div>'; })()}
+      <button class="btn sec" type="button" data-act="walletTx" data-id="${w.id}" style="margin-top:10px">Lihat semua transaksi ${esc(w.name)}</button></div>` : ''}
     ${w ? `<div class="field"><label>Asal saldo dompet ini</label>${breakdownRows((r => ({...r, start: r.opening}))(breakdown(w.id, null, null)), 'Saldo awal', 'Saldo sekarang')}</div><p class="muted" style="font-size:12.5px;margin:8px 2px 0">Kalau saldo sekarang beda dengan saldo asli di m-banking atau dompet, pakai Sesuaikan saldo. Jangan ubah saldo awal untuk koreksi, supaya catatannya tetap jujur.</p><button class="btn sec" id="w-adj" type="button" style="margin-top:12px">⚖️ Sesuaikan saldo</button>` : ''}
     <button class="btn" id="w-save">Simpan</button>${w && S.wallets.length > 1 ? `<button class="btn ghost" id="w-del">${used ? 'Hapus dompet dan transaksinya' : 'Hapus dompet'}</button>` : ''}`, root => {
     moneyInput(root.querySelector('#w-b'));
@@ -1849,6 +1919,7 @@ function debtSheet(d) {
     <div class="row2"><div class="field"><label for="d-a">Jumlah</label><input id="d-a" class="inp num" inputmode="numeric" placeholder="Rp0" value="${x.amount ? x.amount.toLocaleString('id-ID') : ''}"></div>
     <div class="field"><label for="d-d">Jatuh tempo</label><input id="d-d" type="date" class="inp" value="${x.due}"></div></div>
     <div class="field"><label for="d-n">Catatan</label><input id="d-n" class="inp" value="${esc(x.note)}" maxlength="60"></div>
+    ${d && d.due && !d.paid ? `<button class="btn sec" id="d-cal" type="button" style="margin-top:14px">${LI.cal.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Ingatkan lewat kalender</button>` : ''}
     <button class="btn" id="d-save">Simpan</button>
     ${d ? `<button class="btn sec" id="d-paid">${x.paid ? 'Tandai belum lunas' : 'Tandai lunas'}</button><button class="btn ghost" id="d-del">Hapus</button>` : ''}`, root => {
     moneyInput(root.querySelector('#d-a'));
@@ -1856,6 +1927,7 @@ function debtSheet(d) {
     const grab = () => { x.person = root.querySelector('#d-p').value.trim(); x.amount = amt0(root.querySelector('#d-a').value); x.due = root.querySelector('#d-d').value; x.note = root.querySelector('#d-n').value.trim(); };
     const save = () => { if (d) S.debts = S.debts.map(y => y.id === d.id ? x : y); else S.debts.push({...x, id: uid()}); persist(); closeSheet(); render(); };
     root.querySelector('#d-save').onclick = () => { grab(); if (!x.person || !x.amount) { toast('Isi nama dan jumlah'); return; } save(); toast('Disimpan'); };
+    const dc = root.querySelector('#d-cal'); if (dc) dc.onclick = () => calendarSheet([debtEvent(d)], `Pengingat ${d.person}`);
     const p = root.querySelector('#d-paid'); if (p) p.onclick = () => { grab(); x.paid = !x.paid; save(); toast(x.paid ? 'Ditandai lunas' : 'Ditandai belum lunas'); };
     const del = root.querySelector('#d-del'); if (del) del.onclick = () => { S.debts = S.debts.filter(y => y.id !== d.id); persist(); closeSheet(); render(); };
   });
@@ -1889,6 +1961,12 @@ function billsCard() {
     <div>${rows.map(r => billRow(r, cur)).join('')}</div>
     <button class="btn sec" style="margin-top:10px;padding:11px" data-act="addbill">Tambah tagihan</button></div>`;
 }
+function debtBanner() {
+  const due = debtsDue(3); if (!due.length) return '';
+  const owe = due.filter(d => d.kind === 'borrowed'), get = due.filter(d => d.kind !== 'borrowed');
+  const title = owe.length && get.length ? `${due.length} utang-piutang jatuh tempo` : owe.length ? `${owe.length} utang perlu dibayar` : `${get.length} piutang perlu ditagih`;
+  return `<button class="card alert" data-act="go" data-tab="acct" data-acct="debt"><span style="font-size:24px">🤝</span><span style="flex:1;min-width:0"><b>${title}</b><div class="muted" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${due.map(d => `${esc(d.person)} ${d.due < today() ? '(lewat)' : dayLabel(d.due).toLowerCase()}`).join(', ')}</div></span>${I.chev}</button>`;
+}
 function dueSoonBanner() {
   const t = today(), lim = isoDay(new Date(Date.now() + 3 * 864e5)), cur = ymOf(t), soon = [];
   for (const ym of [cur, shiftYm(cur, 1)]) for (const b of S.bills) { const due = billDue(b, ym); if (due <= lim && !billPaid(b, ym) && (ym === cur || due >= t)) soon.push(b); }
@@ -1896,7 +1974,7 @@ function dueSoonBanner() {
   return `<button class="card alert" data-act="bills"><span style="font-size:24px">🔔</span><span style="flex:1;min-width:0"><b>${soon.length} tagihan perlu dibayar</b><div class="muted" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${soon.map(b => esc(b.name)).join(', ')} · ${rp(soon.reduce((a, b) => a + b.amount, 0), hideNow())}</div></span>${I.chev}</button>`;
 }
 function billsSheet() {
-  sheet(`<div id="bills-sheet"><h3>Tagihan rutin</h3>${S.bills.length ? `<div>${billRows().map(r => billRow(r, ymOf(today()))).join('')}</div>` : '<div class="empty" style="padding:20px"><span class="em">📆</span>Belum ada tagihan rutin.</div>'}<button class="btn" data-act="addbill">Tambah tagihan</button></div>`);
+  sheet(`<div id="bills-sheet"><h3>Tagihan rutin</h3>${S.bills.length ? `<div>${billRows().map(r => billRow(r, ymOf(today()))).join('')}</div>` : '<div class="empty" style="padding:20px"><span class="em">📆</span>Belum ada tagihan rutin.</div>'}<button class="btn" data-act="addbill">Tambah tagihan</button>${S.bills.length ? `<button class="btn sec" data-act="billcal" style="margin-top:10px">${LI.cal.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Ingatkan semua tagihan lewat kalender</button>` : ''}</div>`);
 }
 function billSheet(b) {
   const cats = S.categories.filter(c => c.kind === 'expense');
@@ -1910,7 +1988,9 @@ function billSheet(b) {
     <div class="field"><label>Kategori</label><div class="cats">${cats.map(c => `<button class="${c.id === x.categoryId ? 'on' : ''}" data-bc="${c.id}"><span>${c.emoji}</span>${esc(c.name)}</button>`).join('')}</div></div>
     <label class="set-row" style="cursor:pointer;margin-top:8px"><span class="mid"><b>Catat otomatis</b><div class="s">Langsung tercatat sebagai pengeluaran saat jatuh tempo. Cocok untuk autodebet.</div></span><input id="b-auto" type="checkbox" ${x.auto ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--sage)"></label>
     <p class="muted" style="font-size:12.5px;margin:4px 2px 0">Tanggal 29 sampai 31 otomatis jatuh di hari terakhir untuk bulan yang lebih pendek.</p>
+    ${b ? `<button class="btn sec" id="b-cal" type="button" style="margin-top:14px">${LI.cal.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Ingatkan lewat kalender</button>` : ''}
     <button class="btn" id="b-save">Simpan</button>${b ? '<button class="btn ghost" id="b-del">Hapus tagihan</button>' : ''}`, root => {
+    const bc = root.querySelector('#b-cal'); if (bc) bc.onclick = () => calendarSheet([billEvent(b)], `Pengingat ${b.name}`);
     moneyInput(root.querySelector('#b-a'));
     root.querySelectorAll('[data-bc]').forEach(btn => btn.onclick = () => { x.categoryId = btn.dataset.bc; root.querySelectorAll('[data-bc]').forEach(y => y.classList.toggle('on', y === btn)); });
     root.querySelector('#b-save').onclick = () => {
@@ -1965,21 +2045,22 @@ function budgetSheet() {
 }
 
 /* ---------- savings goals ---------- */
-const goalsSaved = () => S.goals.reduce((a, g) => a + Math.min(g.saved || 0, g.target || Infinity), 0);
+const goalsSaved = () => S.goals.reduce((a, g) => a + goalTotal(g), 0);
+const goalsBase = () => S.goals.reduce((a, g) => a + Math.min(Number(g.saved) || 0, g.target || Infinity), 0);
 function goalPlan(g) {
-  const rest = Math.max(0, g.target - g.saved);
+  const rest = Math.max(0, g.target - goalTotal(g));
   if (!g.deadline || !rest) return null;
   const now = new Date(), d = new Date(g.deadline + 'T00:00');
   const months = Math.max(1, (d.getFullYear() - now.getFullYear()) * 12 + d.getMonth() - now.getMonth());
   return {months, per: Math.ceil(rest / months / 1000) * 1000, late: d < now};
 }
 function goalRow(g) {
-  const hide = hideNow(), p = g.target ? Math.min(100, g.saved / g.target * 100) : 0, plan = goalPlan(g);
-  const sub = g.saved >= g.target ? '🎉 Tercapai' : plan ? (plan.late ? `Lewat tenggat, kurang ${rp(g.target - g.saved, hide)}` : `Sisihkan ${rp(plan.per, hide)}/bulan selama ${plan.months} bulan`) : `Kurang ${rp(g.target - g.saved, hide)}`;
+  const hide = hideNow(), tot = goalTotal(g), p = g.target ? Math.min(100, tot / g.target * 100) : 0, plan = goalPlan(g);
+  const sub = tot >= g.target ? '🎉 Tercapai' : plan ? (plan.late ? `Lewat tenggat, kurang ${rp(g.target - tot, hide)}` : `Sisihkan ${rp(plan.per, hide)}/bulan selama ${plan.months} bulan`) : `Kurang ${rp(g.target - tot, hide)}`;
   return `<div class="goal"><button class="goal-main" data-act="editgoal" data-id="${g.id}"><span class="av">${esc(g.emoji || '🐷')}</span><span class="mid"><span class="t">${esc(g.name)}</span><span class="s">${sub}</span></span></button>
     <button class="paybtn" data-act="depgoal" data-id="${g.id}">Setor</button>
     <div class="prog"><i style="width:${p}%"></i></div>
-    <div class="gnum num"><span>${rp(g.saved, hide)}</span><span class="muted">${Math.round(p)}% dari ${rp(g.target, hide)}</span></div></div>`;
+    <div class="gnum num"><span>${rp(tot, hide)}</span><span class="muted">${Math.round(p)}% dari ${rp(g.target, hide)}</span></div></div>`;
 }
 function goalsCard() {
   if (!S.goals.length) return `<div class="card"><h2>Target tabungan</h2><div class="muted" style="font-size:14px">Mau beli laptop, liburan, atau punya dana darurat? Buat target dan lihat berapa yang perlu disisihkan tiap bulan.</div><button class="btn sec" style="margin-top:12px;padding:11px" data-act="addgoal">Buat target</button></div>`;
@@ -1998,8 +2079,10 @@ function goalSheet(g, back) {
     <div class="field"><label>Ikon</label><div class="emo" style="grid-template-columns:repeat(6,1fr)">${EM.map(e => `<button class="${e === x.emoji ? 'on' : ''}" data-ge="${e}">${e}</button>`).join('')}</div></div>
     <div class="field"><label for="g-n">Nama target</label><input id="g-n" class="inp" placeholder="Misalnya: Laptop baru" value="${esc(x.name)}" maxlength="40"></div>
     <div class="row2"><div class="field"><label for="g-t">Target</label><input id="g-t" class="inp num" placeholder="Rp0" value="${x.target ? x.target.toLocaleString('id-ID') : ''}"></div>
-    <div class="field"><label for="g-s">Sudah terkumpul</label><input id="g-s" class="inp num" placeholder="Rp0" value="${x.saved ? x.saved.toLocaleString('id-ID') : ''}"></div></div>
+    <div class="field"><label for="g-s">Sudah terkumpul di luar aplikasi</label><input id="g-s" class="inp num" placeholder="Rp0" value="${x.saved ? x.saved.toLocaleString('id-ID') : ''}"></div></div>
     <div class="field"><label for="g-d">Ingin tercapai pada (opsional)</label><input id="g-d" type="date" class="inp" value="${x.deadline}"></div>
+    ${g && savedMoved(g.id) ? `<p class="muted" style="font-size:12.5px;margin:8px 2px 0">Ditambah setoran dari dompet ${rp(savedMoved(g.id))}. Total ${rp(goalTotal(g))}.</p>` : ''}
+    ${g && g.deadline ? `<button class="btn sec" id="g-cal" type="button" style="margin-top:12px">${LI.cal.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Tambah tenggat ke kalender</button>` : ''}
     <button class="btn" id="g-save">Simpan</button>${g ? '<button class="btn ghost" id="g-del">Hapus target</button>' : ''}`, root => {
     ['#g-t', '#g-s'].forEach(id => moneyInput(root.querySelector(id)));
     root.querySelectorAll('[data-ge]').forEach(b => b.onclick = () => { x.emoji = b.dataset.ge; root.querySelectorAll('[data-ge]').forEach(y => y.classList.toggle('on', y === b)); });
@@ -2009,25 +2092,53 @@ function goalSheet(g, back) {
       if (g) S.goals = S.goals.map(y => y.id === g.id ? x : y); else S.goals.push({...x, id:uid()});
       persist(); afterGoal(back); toast('Target disimpan');
     };
-    const del = root.querySelector('#g-del'); if (del) del.onclick = () => { if (confirm(`Hapus target ${g.name}?`)) { S.goals = S.goals.filter(y => y.id !== g.id); persist(); afterGoal(back); } };
+    const gc = root.querySelector('#g-cal'); if (gc) gc.onclick = () => calendarSheet([goalEvent(g)], `Tenggat ${g.name}`);
+    const del = root.querySelector('#g-del'); if (del) del.onclick = () => {
+      const moved = savedMoved(g.id);
+      if (!confirm(moved ? `Hapus target ${g.name}? Setoran ${rp(moved)} akan dikembalikan ke dompet asalnya.` : `Hapus target ${g.name}?`)) return;
+      S.tx = S.tx.filter(t => !(t.type === 'save' && t.goalId === g.id));
+      S.goals = S.goals.filter(y => y.id !== g.id); persist(); afterGoal(back); if (moved) toast('Setoran dikembalikan ke dompet');
+    };
   });
 }
 function goalDepositSheet(g, back) {
   if (!g) return;
-  let mode = 'in';
-  sheet(`<h3>${esc(g.emoji || '🐷')} ${esc(g.name)}</h3>
-    <div class="muted num" style="margin:-6px 0 12px">${rp(g.saved)} dari ${rp(g.target)}</div>
-    <div class="seg"><button class="on" data-m="in">Setor</button><button data-m="out">Ambil</button></div>
-    <div class="field"><label for="gd-a">Jumlah</label><input id="gd-a" class="inp amount-inp num" placeholder="Rp0" autofocus>${opsRow('gd-a')}</div>
-    <button class="btn" id="gd-save">Simpan</button>`, root => {
-    moneyInput(root.querySelector('#gd-a')); wireOps(root);
-    root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; root.querySelectorAll('[data-m]').forEach(y => y.classList.toggle('on', y === b)); });
-    root.querySelector('#gd-save').onclick = () => {
-      const v = amt0(root.querySelector('#gd-a').value); if (!v) { toast('Isi jumlahnya dulu'); return; }
-      const was = g.saved; g.saved = Math.max(0, g.saved + (mode === 'in' ? v : -v)); if (mode === 'in') sparkleAt(root.querySelector('#gd-save').getBoundingClientRect());
-      persist(); afterGoal(back);
-      toast(was < g.target && g.saved >= g.target ? `🎉 Target ${g.name} tercapai!` : mode === 'in' ? 'Tabungan bertambah' : 'Tabungan diambil');
-    };
+  let mode = 'in', wid = (ui.wallet !== 'all' && wal(ui.wallet)) ? ui.wallet : (S.wallets.slice().sort((a, b) => walletBalance(b) - walletBalance(a))[0] || {}).id;
+  const draw = () => {
+    const tot = goalTotal(g), moved = savedMoved(g.id);
+    sheet(`<h3>${esc(g.emoji || '🐷')} ${esc(g.name)}</h3>
+      <div class="muted num" style="margin:-6px 0 12px">${rp(tot)} dari ${rp(g.target)}</div>
+      <div class="seg"><button class="${mode === 'in' ? 'on' : ''}" data-m="in">Setor</button><button class="${mode === 'out' ? 'on' : ''}" data-m="out">Ambil</button></div>
+      <div class="field"><label for="gd-a">Jumlah</label><input id="gd-a" class="inp amount-inp num" placeholder="Rp0" autofocus>${opsRow('gd-a')}</div>
+      <div class="field"><label>${mode === 'in' ? 'Diambil dari dompet' : 'Dikembalikan ke dompet'}</label><div class="wchips">${S.wallets.map(w => `<button type="button" class="${w.id === wid ? 'on' : ''}" data-gw="${w.id}">${walletTile(w, 'sm')}<span>${esc(w.name)} <small class="num muted">${rp(walletBalance(w), 'bal')}</small></span></button>`).join('')}</div></div>
+      <p class="muted" style="font-size:12.5px;margin:8px 2px 0">${mode === 'in' ? 'Saldo dompet berkurang dan uangnya disisihkan ke tabungan ini. Tidak dihitung sebagai pengeluaran.' : `Bisa diambil sampai ${rp(moved)} dari setoran. Saldo dompet bertambah lagi.`}</p>
+      <button class="btn" id="gd-save">${mode === 'in' ? 'Setor' : 'Ambil'}</button>`, root => {
+      const inp = root.querySelector('#gd-a'); moneyInput(inp); wireOps(root);
+      root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+      root.querySelectorAll('[data-gw]').forEach(b => b.onclick = () => { wid = b.dataset.gw; root.querySelectorAll('[data-gw]').forEach(y => y.classList.toggle('on', y === b)); });
+      root.querySelector('#gd-save').onclick = () => {
+        const v = amt0(inp.value); if (!v) { toast('Isi jumlahnya dulu'); return; }
+        const w = wal(wid); if (!w) { toast('Pilih dompet dulu'); return; }
+        if (mode === 'in' && v > walletBalance(w)) { toast(`Saldo ${w.name} tidak cukup`); return; }
+        if (mode === 'out' && v > moved) { toast(moved ? `Maksimal ${rp(moved)}` : 'Belum ada setoran dari dompet'); return; }
+        const was = goalTotal(g);
+        S.tx.push({id:uid(), type:'save', goalId:g.id, walletId:w.id, amount: mode === 'in' ? v : -v, date:today(), created:Date.now()});
+        if (mode === 'in') sparkleAt(root.querySelector('#gd-save').getBoundingClientRect());
+        persist(); afterGoal(back);
+        const now = goalTotal(g);
+        toast(was < g.target && now >= g.target ? `🎉 Target ${g.name} tercapai!` : mode === 'in' ? `Disisihkan dari ${w.name}` : `Kembali ke ${w.name}`);
+      };
+    });
+  };
+  draw();
+}
+function saveTxSheet(t) {
+  const g = S.goals.find(x => x.id === t.goalId), w = wal(t.walletId);
+  sheet(`<h3>${t.amount > 0 ? 'Setor tabungan' : 'Ambil tabungan'}</h3><p class="muted" style="margin:0">${esc(g ? g.name : 'Target dihapus')} · ${esc(w ? w.name : '?')} · ${dayLabel(t.date)}</p>
+    <div class="num" style="font-size:30px;font-weight:800;margin:10px 0">${t.amount > 0 ? '' : '+'}${rp(Math.abs(t.amount))}</div>
+    <p class="muted" style="font-size:13px">Perpindahan ke atau dari tabungan, tidak dihitung sebagai pemasukan atau pengeluaran.</p>
+    <button class="btn ghost" id="sv-del">Batalkan perpindahan ini</button>`, root => {
+    root.querySelector('#sv-del').onclick = () => { S.tx = S.tx.filter(x => x.id !== t.id); persist(); closeSheet(); render(); toast('Dibatalkan, saldo dompet kembali'); };
   });
 }
 
@@ -2092,9 +2203,9 @@ function categorySheet(c, kind) {
 function bizView() {
   const hide = hideNow();
   if (!S.tx.some(t => t.biz)) return `<div class="card"><div class="empty" style="padding:20px"><span class="em">🏪</span><b>Pisahkan uang toko</b>Saat mencatat transaksi, nyalakan pilihan Transaksi usaha. Untung-rugi tokomu akan muncul di sini, terpisah dari uang pribadi.</div></div>`;
-  const list = txIn(ui.month).filter(t => t.biz && (t.type === 'income' || t.type === 'expense'));
+  const list = txIn(ui.month, ui.wallet).filter(t => t.biz && (t.type === 'income' || t.type === 'expense'));
   const inc = sumType(list, 'income'), exp = sumType(list, 'expense'), profit = inc - exp;
-  const months = Array.from({length:6}, (_, k) => shiftYm(ui.month, k - 5)).map(m => { const l = txIn(m).filter(t => t.biz); return {m, p: sumType(l, 'income') - sumType(l, 'expense')}; });
+  const months = Array.from({length:6}, (_, k) => shiftYm(ui.month, k - 5)).map(m => { const l = txIn(m, ui.wallet).filter(t => t.biz); return {m, p: sumType(l, 'income') - sumType(l, 'expense')}; });
   const max = Math.max(1, ...months.map(x => Math.abs(x.p))), W = 340, gap = W / 6, mid = 78, bw = 26;
   const bars = months.map((x, k) => {
     const h = Math.max(2, Math.abs(x.p) / max * 52), cx = k * gap + gap / 2, sel = x.m === ui.month;
@@ -2171,18 +2282,19 @@ async function installSheet() {
 function breakdown(wid, from, to) {
   const inSet = id => wid === 'all' ? S.wallets.some(w => w.id === id) : id === wid;
   const opening = S.wallets.filter(w => wid === 'all' || w.id === wid).reduce((a, w) => a + (Number(w.initial) || 0), 0);
-  const r = {opening, start: opening, inc: 0, exp: 0, tin: 0, tout: 0, adj: 0, n: 0};
+  const r = {opening, start: opening, inc: 0, exp: 0, tin: 0, tout: 0, adj: 0, sv: 0, n: 0};
   for (const t of S.tx) {
-    let inc = 0, exp = 0, tin = 0, tout = 0, adj = 0;
+    let inc = 0, exp = 0, tin = 0, tout = 0, adj = 0, sv = 0;
     if (t.type === 'income' && inSet(t.walletId)) inc = t.amount;
     else if (t.type === 'expense' && inSet(t.walletId)) exp = t.amount;
     else if (t.type === 'adjust' && inSet(t.walletId)) adj = t.amount;
+    else if (t.type === 'save' && inSet(t.walletId)) sv = t.amount;
     else if (t.type === 'transfer') { const a = inSet(t.walletId), b = inSet(t.toWalletId); if (a && !b) tout = t.amount; if (b && !a) tin = t.amount; }
-    const eff = inc - exp + tin - tout + adj;
+    const eff = inc - exp + tin - tout + adj - sv;
     if (from && t.date < from) r.start += eff;
-    else if (!to || t.date <= to) { r.inc += inc; r.exp += exp; r.tin += tin; r.tout += tout; r.adj += adj; if (eff || t.type === 'transfer') r.n++; }
+    else if (!to || t.date <= to) { r.inc += inc; r.exp += exp; r.tin += tin; r.tout += tout; r.adj += adj; r.sv += sv; if (eff || t.type === 'transfer') r.n++; }
   }
-  r.end = r.start + r.inc - r.exp + r.tin - r.tout + r.adj;
+  r.end = r.start + r.inc - r.exp + r.tin - r.tout + r.adj - r.sv;
   return r;
 }
 function monthRange(ym) { const [y, m] = ym.split('-').map(Number); return [`${ym}-01`, `${ym}-${pad(new Date(y, m, 0).getDate())}`]; }
@@ -2195,6 +2307,7 @@ function breakdownRows(r, startLabel, endLabel) {
     ${line('Pengeluaran', r.exp, 'neg', '−')}
     ${r.tin || r.tout ? line('Transfer masuk', r.tin, '', '+') + line('Transfer keluar', r.tout, '', '−') : ''}
     ${r.adj ? line('Penyesuaian saldo', r.adj, 'muted', r.adj > 0 ? '+' : '−', 'Koreksi agar sama dengan saldo asli') : ''}
+    ${r.sv ? line('Disisihkan ke tabungan', r.sv, 'muted', r.sv > 0 ? '−' : '+', 'Setoran ke target tabungan') : ''}
     <div class="bd-total"><span>${endLabel}</span><b class="num">${r.end < 0 ? '-' : ''}${rp(Math.abs(r.end), 'bal')}</b></div></div>`;
 }
 function breakdownSheet(mode) {
@@ -2313,7 +2426,7 @@ function healthScore() {
     val: rate === null ? 'Belum ada pemasukan' : Math.round(rate * 100) + '% dari pemasukan',
     tip: rate === null ? 'Catat pemasukanmu supaya bisa dihitung.' : rate >= .2 ? 'Bagus, kamu menyisihkan lebih dari 20%.' : 'Usahakan menyisihkan minimal 20% begitu uang masuk.'});
   // 2. emergency fund in months of spending
-  const avgExp = avgMonthly('expense') || exp, cash = totalBalance() - debtSum('borrowed') - upcomingBills().reduce((a, x) => a + x.b.amount, 0);
+  const avgExp = avgMonthly('expense') || exp, cash = totalBalance() + savedMoved() - debtSum('borrowed') - upcomingBills().reduce((a, x) => a + x.b.amount, 0);
   const months = avgExp ? cash / avgExp : null;
   parts.push({k:'Dana darurat', v: months === null ? null : months >= 6 ? 25 : months >= 3 ? 20 : months >= 1 ? 12 : 4,
     val: months === null ? 'Belum ada data pengeluaran' : `Cukup ${months < 1 ? 'kurang dari 1' : months.toFixed(1).replace('.', ',')} bulan`,
@@ -2351,7 +2464,7 @@ function healthSheet() {
 
 /* ---------- monthly report ---------- */
 function reportView() {
-  const ym = ui.month, list = txIn(ym), prev = txIn(shiftYm(ym, -1));
+  const ym = ui.month, list = txIn(ym, ui.wallet), prev = txIn(shiftYm(ym, -1), ui.wallet);
   const inc = sumType(list, 'income'), exp = sumType(list, 'expense'), net = inc - exp, rate = inc ? net / inc * 100 : null;
   const pexp = sumType(prev, 'expense'), dExp = pexp ? (exp - pexp) / pexp * 100 : null;
   const byCat = l => l.filter(t => t.type === 'expense').reduce((a, t) => (a[t.categoryId] = (a[t.categoryId] || 0) + t.amount, a), {});
@@ -2404,7 +2517,7 @@ function csvSheet() {
 }
 async function exportCSV(scope) {
   const rows = (scope === 'month' ? txIn(ui.month) : S.tx).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const typeL = {income:'Pemasukan', expense:'Pengeluaran', transfer:'Transfer', adjust:'Penyesuaian'};
+  const typeL = {income:'Pemasukan', expense:'Pengeluaran', transfer:'Transfer', adjust:'Penyesuaian', save:'Tabungan'};
   const q = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const head = ['Tanggal', 'Jenis', 'Kategori', 'Kelompok', 'Dompet', 'Ke dompet', 'Jumlah', 'Catatan', 'Usaha'];
   const lines = rows.map(t => [t.date, typeL[t.type], t.categoryId ? cat(t.categoryId).name : '', t.type === 'expense' ? BUCKET[bucketOf(t.categoryId)].l : '', wal(t.walletId)?.name || '', t.toWalletId ? wal(t.toWalletId)?.name || '' : '',
@@ -2445,7 +2558,7 @@ const ACH = [
   {id:'tx365', n:'365 catatan', d:'Setahun penuh catatan', ic:() => AI.medal, ok:() => S.tx.length >= 365},
   {id:'plan', n:'Punya rencana', d:'Buat budget atau rencana 50/30/20', ic:() => LI.compass, ok:() => !!S.plan || Object.keys(S.budgets).length > 0},
   {id:'goal1', n:'Mulai menabung', d:'Buat target tabungan pertama', ic:() => LI.flag, ok:() => S.goals.length > 0},
-  {id:'goalDone', n:'Target tercapai', d:'Penuhi satu target tabungan', ic:() => AI.medal, ok:() => S.goals.some(g => g.target && g.saved >= g.target)},
+  {id:'goalDone', n:'Target tercapai', d:'Penuhi satu target tabungan', ic:() => AI.medal, ok:() => S.goals.some(g => g.target && goalTotal(g) >= g.target)},
   {id:'saver', n:'Penabung 20%', d:'Sisihkan 20% pemasukan dalam satu bulan', ic:() => AI.heart, ok:savedMonth},
   {id:'biz', n:'Pebisnis', d:'Catat transaksi usaha pertama', ic:() => I.shop, ok:() => S.tx.some(t => t.biz)},
   {id:'backup', n:'Data aman', d:'Cadangkan data pertama kali', ic:() => LI.shield, ok:() => !!S.lastBackup},
@@ -2471,7 +2584,7 @@ function showNextAch() {
   el.className = 'ach-pop';
   el.innerHTML = `<div class="ach-card" role="dialog" aria-label="Pencapaian baru"><div class="ach-glow"></div>${medal(a)}<div class="eyebrow" style="margin-top:16px">Pencapaian baru</div><h3>${a.n}</h3><p>${a.d}. ${pickAffirm(true)}</p><button class="btn">Mantap</button></div>`;
   document.body.appendChild(el);
-  feel('achieve'); setTimeout(() => sparkleAt(el.querySelector('.medal').getBoundingClientRect(), true), 280);
+  feel('achieve'); if (typeof buddyReact === 'function') buddyReact('wow', 'Wah, pencapaian baru!', 3000); setTimeout(() => sparkleAt(el.querySelector('.medal').getBoundingClientRect(), true), 280);
   const close = () => { el.classList.add('out'); setTimeout(() => { el.remove(); achBusy = false; showNextAch(); }, 260); };
   el.querySelector('.btn').onclick = close;
   el.addEventListener('click', e => { if (e.target === el) close(); });
@@ -2503,6 +2616,7 @@ function affirmFor(t, before, after) {
   return {title:'Tercatat', text:pickAffirm()};
 }
 function affirm(a) {
+  if (typeof buddyReact === 'function' && buddyReact(a.tone === 'warn' ? 'worried' : 'happy', `${a.title}. ${a.text}`)) { if (a.tone === 'warn') setTimeout(() => feel('warn'), 120); return; }
   if (a.tone === 'warn') setTimeout(() => feel('warn'), 120);
   document.querySelectorAll('.affirm').forEach(x => x.remove());
   const el = document.createElement('div');
@@ -2747,6 +2861,218 @@ addEventListener('popstate', () => {
 new MutationObserver(() => { clearTimeout(syncBack.t); syncBack.t = setTimeout(syncBack, 120); }).observe(document.body, {childList: true});
 new MutationObserver(() => { clearTimeout(syncBack.t); syncBack.t = setTimeout(syncBack, 120); }).observe($('#layer'), {childList: true});
 
+/* ---------- reminders via calendar ---------- */
+const appUrl = () => location.origin + location.pathname;
+const icsEsc = v => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const icsDT = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+function nextAt(hh, mm, dayOfMonth, weekday) {
+  const now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm);
+  if (dayOfMonth) { const fit = m => Math.min(dayOfMonth, new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()); d.setDate(fit(d)); if (d <= now) { d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(fit(d)); } }
+  else if (weekday !== undefined) { while (d.getDay() !== weekday || d <= now) d.setDate(d.getDate() + 1); }
+  else if (d <= now) d.setDate(d.getDate() + 1);
+  return d;
+}
+const remindTime = () => (S.settings.remindTime || '20:00').split(':').map(Number);
+function dailyEvent() { const [h, m] = remindTime(); return {key:'daily', title:'Catat transaksi hari ini', when:`Setiap hari pukul ${pad(h)}.${pad(m)}`, desc:'Buka Dompetku dan catat pengeluaran hari ini. Cukup lima detik.', start:nextAt(h, m), rrule:'FREQ=DAILY', alarms:[0]}; }
+function weeklyEvent() { return {key:'weekly', title:'Cek rapor mingguan Dompetku', when:'Setiap Minggu pukul 19.00', desc:'Lihat budget, jatah harian, dan rapor bulan ini.', start:nextAt(19, 0, 0, 0), rrule:'FREQ=WEEKLY;BYDAY=SU', alarms:[0]}; }
+function paydayEvent() { const d = S.settings.payday || 1; return {key:'payday', title:'Uang masuk: sisihkan tabungan dulu', when:`Setiap tanggal ${d} pukul 08.00`, desc:'Bagi pemasukan sesuai rencana di Dompetku sebelum dibelanjakan.', start:nextAt(8, 0, d), rrule:`FREQ=MONTHLY;BYMONTHDAY=${d}`, alarms:[0]}; }
+function billEvent(b) { return {key:'bill_' + b.id, title:`Bayar ${b.name} (${rp(b.amount)})`, when:`Setiap tanggal ${b.day} pukul 09.00, diingatkan sehari sebelumnya`, desc:'Setelah dibayar, ketuk Bayar di Dompetku supaya tercatat.', start:nextAt(9, 0, b.day), rrule:`FREQ=MONTHLY;BYMONTHDAY=${b.day > 28 ? -1 : b.day}`, alarms:[1440, 0]}; }
+function debtEvent(d) {
+  const dt = new Date(d.due + 'T09:00'), borrowed = d.kind === 'borrowed';
+  return {key:'debt_' + d.id, title: borrowed ? `Bayar utang ke ${d.person} (${rp(d.amount)})` : `Tagih piutang dari ${d.person} (${rp(d.amount)})`,
+    when:`${dt.getDate()} ${MONTHS_FULL[dt.getMonth()]} ${dt.getFullYear()} pukul 09.00, diingatkan sehari sebelumnya`,
+    desc: borrowed ? 'Setelah dilunasi, tandai lunas di Dompetku.' : 'Setelah diterima, tandai lunas di Dompetku.', start:dt, alarms:[1440, 0]};
+}
+const debtsDue = (days = 3) => S.debts.filter(d => !d.paid && d.due && d.due <= isoDay(new Date(Date.now() + days * 864e5)));
+function goalEvent(g) { const d = new Date(g.deadline + 'T09:00'); return {key:'goal_' + g.id, title:`Tenggat target ${g.name}`, when:`${d.getDate()} ${MONTHS_FULL[d.getMonth()]} ${d.getFullYear()}, diingatkan 3 hari sebelumnya`, desc:`Target ${rp(g.target)}. Cek progresnya di Dompetku.`, start:d, alarms:[4320, 0]}; }
+function buildICS(events) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dompetku//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  events.forEach(e => {
+    L.push('BEGIN:VEVENT', `UID:${e.key}-${Date.now().toString(36)}@dompetku`, `DTSTAMP:${stamp}`, `DTSTART:${icsDT(e.start)}`, 'DURATION:PT15M', `SUMMARY:${icsEsc(e.title)}`, `DESCRIPTION:${icsEsc(e.desc + '\n' + appUrl())}`, `URL:${appUrl()}`);
+    if (e.rrule) L.push(`RRULE:${e.rrule}`);
+    e.alarms.forEach(m => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(e.title)}`, m ? `TRIGGER:-PT${m}M` : 'TRIGGER:PT0M', 'END:VALARM'));
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n');
+}
+function gcalUrl(e) {
+  const end = new Date(e.start.getTime() + 15 * 60000), q = new URLSearchParams({action:'TEMPLATE', text:e.title, dates:`${icsDT(e.start)}/${icsDT(end)}`, details:e.desc + '\n' + appUrl(), ctz:'Asia/Jakarta'});
+  if (e.rrule) q.set('recur', 'RRULE:' + e.rrule);
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function openICS(events, name) {
+  const file = new File([buildICS(events)], name.replace(/[^\w-]+/g, '-').toLowerCase() + '.ics', {type:'text/calendar'});
+  const url = URL.createObjectURL(file);
+  if (isIOS()) location.href = url;  // iPhone shows "Tambahkan ke Kalender"
+  else { const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  S.settings.calAdded = Object.assign(S.settings.calAdded || {}, Object.fromEntries(events.map(e => [e.key, today()]))); persist();
+  toast(isIOS() ? 'Pilih "Tambahkan" di layar kalender' : 'File kalender diunduh, buka untuk menambahkan');
+}
+function calendarSheet(events, title) {
+  sheet(`<h3>${esc(title)}</h3>
+    ${events.map(e => `<div class="cal-ev"><b>${esc(e.title)}</b><span>${esc(e.when)}</span></div>`).join('')}
+    <button class="btn" id="cal-ics">${LI.cal.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Tambahkan ke kalender HP</button>
+    ${events.length === 1 ? `<a class="btn sec" href="${gcalUrl(events[0])}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Buka di Google Calendar</a>` : ''}
+    <p class="muted" style="font-size:12.5px;margin:12px 2px 0">${isIOS() ? 'Di iPhone akan muncul layar kalender. Ketuk Tambahkan, lalu notifikasinya ikut aplikasi Kalender.' : 'Di Android, buka file .ics yang terunduh lalu pilih aplikasi kalendermu. Atau pakai tombol Google Calendar.'}</p>`, root => {
+    root.querySelector('#cal-ics').onclick = () => openICS(events, title);
+  });
+}
+function reminderSheet() {
+  const added = S.settings.calAdded || {};
+  const row = (e, extra = '') => `<div class="rm-row"><div class="rm-mid"><b>${esc(e.title)}${added[e.key] ? ' <span class="rm-ok">✓ ditambahkan</span>' : ''}</b><span>${esc(e.when)}</span>${extra}</div>
+    <div class="rm-btns"><button type="button" data-ics="${e.key}" aria-label="Tambah ke kalender HP">${LI.cal}</button><a href="${gcalUrl(e)}" target="_blank" rel="noopener" aria-label="Google Calendar">G</a></div></div>`;
+  const evs = {daily: dailyEvent(), weekly: weeklyEvent(), payday: paydayEvent()};
+  S.bills.forEach(b => evs['bill_' + b.id] = billEvent(b));
+  S.goals.filter(g => g.deadline && new Date(g.deadline) > new Date()).forEach(g => evs['goal_' + g.id] = goalEvent(g));
+  S.debts.filter(d => !d.paid && d.due && d.due >= today()).forEach(d => evs['debt_' + d.id] = debtEvent(d));
+  const noDue = S.debts.filter(d => !d.paid && !d.due).length;
+  const [h, m] = remindTime();
+  sheet(`<h3>Pengingat & kalender</h3><p class="muted" style="margin:-6px 0 6px;font-size:14px">Pengingat dimasukkan ke kalender HP-mu, jadi notifikasinya tetap muncul walau Dompetku ditutup.</p>
+    <div class="eyebrow" style="margin:14px 2px 4px">Kebiasaan</div>
+    ${row(evs.daily, `<label class="rm-time">Jam <input type="time" id="rm-t" value="${pad(h)}:${pad(m)}"></label>`)}
+    ${row(evs.weekly)}${row(evs.payday)}
+    <div class="eyebrow" style="margin:16px 2px 4px">Tagihan rutin</div>
+    ${S.bills.length ? S.bills.map(b => row(evs['bill_' + b.id])).join('') : '<div class="muted" style="font-size:14px;padding:6px 2px">Belum ada tagihan rutin. <button class="linkbtn" style="color:var(--sage)" data-act="addbill">Tambah tagihan</button></div>'}
+    <div class="eyebrow" style="margin:16px 2px 4px">Utang-piutang</div>
+    ${Object.keys(evs).filter(k => k.startsWith('debt_')).map(k => row(evs[k])).join('') || `<div class="muted" style="font-size:14px;padding:6px 2px">${S.debts.some(d => !d.paid) ? 'Belum ada utang dengan jatuh tempo.' : 'Belum ada catatan utang-piutang.'}</div>`}
+    ${noDue ? `<div class="muted" style="font-size:12.5px;padding:2px 2px 6px">${noDue} catatan belum punya tanggal jatuh tempo. Isi tanggalnya di Akun → Utang supaya bisa diingatkan.</div>` : ''}
+    ${Object.keys(evs).some(k => k.startsWith('goal_')) ? `<div class="eyebrow" style="margin:16px 2px 4px">Tenggat target</div>${Object.keys(evs).filter(k => k.startsWith('goal_')).map(k => row(evs[k])).join('')}` : ''}
+    <button class="btn" id="rm-all">Tambahkan semuanya ke kalender HP</button>
+    <p class="muted" style="font-size:12.5px;margin:10px 2px 0">${LI.cal.replace('<svg', '<svg style="width:14px;height:14px;vertical-align:-2px"')} = kalender HP (file .ics) · G = Google Calendar. ${isIOS() ? 'Di iPhone, ketuk Tambahkan di layar yang muncul.' : 'Di Android, buka file yang terunduh atau pakai Google Calendar.'}</p>`, root => {
+    root.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => openICS([evs[b.dataset.ics]], evs[b.dataset.ics].title));
+    root.querySelector('#rm-all').onclick = () => openICS(Object.values(evs), 'Pengingat Dompetku');
+    const t = root.querySelector('#rm-t'); if (t) t.onchange = () => { S.settings.remindTime = t.value || '20:00'; persist(); reminderSheet(); };
+  });
+}
+
+/* ---------- companion character ("Teman Dompetku") ---------- */
+const BUDDIES = {
+  kepeng: {name: 'Kepeng', line: 'Koin kecil yang rajin menghitung', face: [50, 58]},
+  tunas: {name: 'Tunas', line: 'Tumbuh pelan-pelan bareng tabunganmu', face: [50, 64]},
+  tetes: {name: 'Tetes', line: 'Tenang, setetes demi setetes', face: [50, 64]},
+  kapas: {name: 'Kapas', line: 'Lembut dan selalu menyemangati', face: [50, 60]},
+};
+function buddyFace(mood, cx, cy) {
+  const ink = '#2B2420', blush = `<ellipse cx="${cx - 19}" cy="${cy + 7}" rx="6" ry="3.6" fill="#F48A9B" opacity=".6"/><ellipse cx="${cx + 19}" cy="${cy + 7}" rx="6" ry="3.6" fill="#F48A9B" opacity=".6"/>`;
+  const eye = (x, r = 4.4) => `<ellipse cx="${x}" cy="${cy}" rx="${r * .8}" ry="${r}" fill="${ink}"/><circle cx="${x + 1.3}" cy="${cy - 1.6}" r="1.3" fill="#fff"/>`;
+  let eyes, mouth, extra = '';
+  if (mood === 'happy') {
+    eyes = `<path d="M${cx - 15} ${cy + 1} q4 -6 8 0 M${cx + 7} ${cy + 1} q4 -6 8 0" stroke="${ink}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M${cx - 6} ${cy + 7} q6 9 12 0 z" fill="#E4627B" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  } else if (mood === 'worried') {
+    eyes = `<g class="bd-eyes">${eye(cx - 11, 3.6)}${eye(cx + 11, 3.6)}</g><path d="M${cx - 16} ${cy - 8} l7 2.5 M${cx + 16} ${cy - 8} l-7 2.5" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
+    mouth = `<path d="M${cx - 6} ${cy + 10} q3 -3 6 0 q3 3 6 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  } else if (mood === 'sleepy') {
+    eyes = `<path d="M${cx - 15} ${cy} h8 M${cx + 7} ${cy} h8" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
+    mouth = `<ellipse cx="${cx}" cy="${cy + 9}" rx="2.6" ry="2" fill="${ink}"/>`;
+    extra = `<text class="bd-z" x="${cx + 22}" y="${cy - 16}" font-size="12" font-weight="800" fill="#9DBBA5" font-family="DM Sans, sans-serif">z</text>`;
+  } else if (mood === 'wow') {
+    eyes = `${eye(cx - 11, 5.4)}${eye(cx + 11, 5.4)}`;
+    mouth = `<ellipse cx="${cx}" cy="${cy + 10}" rx="4" ry="4.6" fill="#E4627B" stroke="${ink}" stroke-width="1.6"/>`;
+  } else {
+    eyes = `<g class="bd-eyes">${eye(cx - 11)}${eye(cx + 11)}</g>`;
+    mouth = `<path d="M${cx - 5} ${cy + 7} q5 5 10 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  }
+  return blush + eyes + mouth + extra;
+}
+function buddySVG(kind, mood = 'idle') {
+  const b = BUDDIES[kind]; if (!b) return '';
+  const [fx, fy] = b.face, sh = `<ellipse cx="50" cy="95" rx="24" ry="3.6" fill="#000" opacity=".16"/>`;
+  const body = {
+    kepeng: `<defs><radialGradient id="gk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".6" stop-color="#F2C14E"/><stop offset="1" stop-color="#D99A2B"/></radialGradient></defs>
+      <path d="M30 86 q-6 6 0 8 M70 86 q6 6 0 8" stroke="#B98226" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="50" cy="56" r="35" fill="url(#gk)" stroke="#C98A23" stroke-width="3"/><circle cx="50" cy="56" r="27" fill="none" stroke="#FFF1C4" stroke-width="2" opacity=".75"/>
+      <path d="M16 58 q-8 -2 -9 6 M84 58 q8 -2 9 6" stroke="#C98A23" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="38" cy="34" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-25 38 34)"/>`,
+    tunas: `<defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9EBC8"/><stop offset="1" stop-color="#6FBF8E"/></linearGradient></defs>
+      <path d="M50 30 v-10" stroke="#5A9E72" stroke-width="3.5" stroke-linecap="round"/>
+      <path class="bd-leaf" d="M50 22 q-16 -12 -22 2 q14 6 22 -2z" fill="#7FCF95" stroke="#4E9268" stroke-width="2"/><path class="bd-leaf r" d="M50 20 q14 -14 22 -1 q-13 7 -22 1z" fill="#9BDCAB" stroke="#4E9268" stroke-width="2"/>
+      <path d="M14 66 q0 -36 36 -36 q36 0 36 36 q0 26 -36 26 q-36 0 -36 -26z" fill="url(#gt)" stroke="#55A070" stroke-width="3"/>
+      <ellipse cx="34" cy="45" rx="7" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 34 45)"/>`,
+    tetes: `<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D6FF"/><stop offset="1" stop-color="#5E9BE6"/></linearGradient></defs>
+      <path d="M50 8 q10 16 26 34 q12 15 12 28 q0 22 -38 22 q-38 0 -38 -22 q0 -13 12 -28 q16 -18 26 -34z" fill="url(#gd)" stroke="#4C86CF" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M36 40 q-6 8 -7 16" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/>`,
+    kapas: `<defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEFF"/><stop offset="1" stop-color="#CDB6F2"/></linearGradient></defs>
+      <path d="M22 88 q-16 0 -16 -16 q0 -14 14 -16 q-2 -20 18 -22 q8 -16 26 -10 q16 6 14 22 q16 2 16 18 q0 24 -22 24z" fill="url(#gc)" stroke="#A48AD6" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="38" rx="8" ry="4" fill="#fff" opacity=".8" transform="rotate(-20 40 38)"/>`,
+  }[kind];
+  return `<svg viewBox="0 0 100 100" class="bd-svg" aria-hidden="true">${sh}<g class="bd-body">${body}<g class="bd-face">${buddyFace(mood, fx, fy)}</g></g></svg>`;
+}
+const buddyName = () => S.settings.buddyName || (BUDDIES[S.settings.buddy] || {}).name || 'Teman';
+let buddyEl = null, buddyTimer = 0, buddyIdx = 0, buddyGreeted = false;
+function buddyMood() { const h = new Date().getHours(); return h >= 22 || h < 5 ? 'sleepy' : 'idle'; }
+function ensureBuddy() {
+  const on = !!BUDDIES[S.settings.buddy] && ['tx', 'dash'].includes(ui.tab);
+  if (!on) { if (buddyEl) buddyEl.hidden = true; return; }
+  if (!buddyEl) {
+    buddyEl = document.createElement('div'); buddyEl.className = 'buddy';
+    buddyEl.innerHTML = `<div class="bd-bubble" role="status" aria-live="polite"></div><button class="bd-btn" aria-label="Ajak bicara temanmu"></button>`;
+    document.body.appendChild(buddyEl);
+    buddyEl.querySelector('.bd-btn').onclick = () => buddyTalk();
+  }
+  buddyEl.hidden = false;
+  const btn = buddyEl.querySelector('.bd-btn');
+  if (btn.dataset.kind !== S.settings.buddy || !btn.innerHTML) { btn.dataset.kind = S.settings.buddy; btn.innerHTML = buddySVG(S.settings.buddy, buddyMood()); }
+  if (!buddyGreeted) { buddyGreeted = true; setTimeout(() => buddyTalk(true), 1400); }
+}
+function buddyReact(mood, text, ms = 4200) {
+  if (!buddyEl || buddyEl.hidden || !BUDDIES[S.settings.buddy]) return false;
+  const btn = buddyEl.querySelector('.bd-btn'), bub = buddyEl.querySelector('.bd-bubble');
+  btn.innerHTML = buddySVG(S.settings.buddy, mood);
+  btn.classList.remove('jump', 'shake'); void btn.offsetWidth; btn.classList.add(mood === 'worried' ? 'shake' : 'jump');
+  bub.textContent = text; bub.classList.add('on');
+  clearTimeout(buddyTimer);
+  buddyTimer = setTimeout(() => { bub.classList.remove('on'); btn.innerHTML = buddySVG(S.settings.buddy, buddyMood()); }, ms);
+  return true;
+}
+function buddyLines() {
+  const t = today(), now = new Date(), h = now.getHours(), nm = 'Halo';
+  const lines = [], soonLim = isoDay(new Date(Date.now() + 3 * 864e5));
+  S.debts.filter(d => !d.paid && d.due && d.due <= soonLim).forEach(d => {
+    const days = Math.round((new Date(d.due + 'T00:00') - new Date(t + 'T00:00')) / 864e5);
+    const when = days < 0 ? `sudah lewat ${-days} hari` : days === 0 ? 'jatuh tempo hari ini' : `jatuh tempo ${days} hari lagi`;
+    lines.push(['worried', d.kind === 'borrowed' ? `Utangmu ke ${d.person} ${when}. Yuk dilunasi.` : `Jangan lupa tagih ${d.person}, ${when}.`]);
+  });
+  upcomingBills().filter(x => x.due <= soonLim).slice(0, 2).forEach(x => lines.push(['worried', `Tagihan ${x.b.name} ${x.due < t ? 'sudah lewat' : 'sebentar lagi'}. Sudah dibayar?`]));
+  const over = Object.keys(S.budgets).filter(id => catSpent(id, ymOf(t)) > S.budgets[id]);
+  if (over.length) lines.push(['worried', `Budget ${cat(over[0]).name} sudah terlewati. Pelan-pelan dulu ya.`]);
+  const todayTx = S.tx.some(x => x.date === t), st = streakDays();
+  if (!todayTx && h >= 17) lines.push(['idle', 'Belum ada catatan hari ini. Catat sebentar, yuk!']);
+  if (st >= 2) lines.push(['happy', `${st} hari beruntun mencatat. Aku bangga!`]);
+  if (h >= 22 || h < 5) lines.push(['sleepy', 'Sudah malam. Istirahat dulu, besok lanjut lagi.']);
+  const greet = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+  lines.push(['happy', `${greet}! Aku ${buddyName()}, siap menemanimu hari ini.`]);
+  if (S.goals.length) { const g = S.goals[0]; lines.push(['happy', `Target ${g.name} sudah ${Math.round(Math.min(100, goalTotal(g) / g.target * 100))}%. Semangat!`]); }
+  lines.push(['idle', 'Ketuk + kapan saja untuk mencatat. Cuma lima detik.'], ['happy', 'Tidak apa-apa pelan, yang penting konsisten.']);
+  return lines;
+}
+function buddyTalk(first) {
+  const lines = buddyLines();
+  const [mood, text] = first ? lines[0] : lines[buddyIdx++ % lines.length];
+  buddyReact(mood, text, 5200);
+}
+function buddySheet() {
+  const cur = S.settings.buddy;
+  sheet(`<h3>Teman Dompetku</h3><p class="muted" style="margin:-6px 0 12px;font-size:14px">Pilih teman yang menemanimu mencatat. Dia akan menyapa, mengingatkan tagihan dan utang, serta ikut senang saat kamu konsisten.</p>
+    <div class="bd-grid">${Object.entries(BUDDIES).map(([k, b]) => `<button class="bd-pick ${cur === k ? 'on' : ''}" data-bd="${k}"><span class="bd-prev">${buddySVG(k, cur === k ? 'happy' : 'idle')}</span><b>${b.name}</b><span>${b.line}</span></button>`).join('')}</div>
+    <div class="field"><label for="bd-n">Panggil dia</label><input id="bd-n" class="inp" maxlength="16" placeholder="${esc((BUDDIES[cur] || BUDDIES.kepeng).name)}" value="${esc(S.settings.buddyName || '')}"></div>
+    <button class="btn" id="bd-save">Simpan</button>
+    <button class="btn ghost" id="bd-off" style="color:var(--muted)">${cur ? 'Tanpa teman' : 'Nanti saja'}</button>`, root => {
+    let pick = cur || 'kepeng';
+    const mark = () => root.querySelectorAll('[data-bd]').forEach(b => { const on = b.dataset.bd === pick; b.classList.toggle('on', on); b.querySelector('.bd-prev').innerHTML = buddySVG(b.dataset.bd, on ? 'happy' : 'idle'); });
+    mark();
+    root.querySelectorAll('[data-bd]').forEach(b => b.onclick = () => { pick = b.dataset.bd; mark(); root.querySelector('#bd-n').placeholder = BUDDIES[pick].name; });
+    root.querySelector('#bd-save').onclick = () => {
+      S.settings.buddy = pick; S.settings.buddyName = root.querySelector('#bd-n').value.trim(); persist(); closeSheet();
+      ui.tab = ui.tab === 'set' ? 'tx' : ui.tab; buddyGreeted = true; render();
+      setTimeout(() => buddyReact('happy', `Hai! Aku ${buddyName()}. Mulai sekarang aku temani ya.`, 5200), 350);
+    };
+    root.querySelector('#bd-off').onclick = () => { S.settings.buddy = null; persist(); closeSheet(); render(); };
+  });
+}
+
 function paydaySheet() {
   sheet(`<h3>Tanggal uang masuk</h3><p class="muted" style="margin:0 0 6px">Gajian, kiriman orang tua, atau beasiswa. Batas belanja harian dibagi rata sampai tanggal ini.</p>
     <div class="cats" style="grid-template-columns:repeat(7,1fr)">${Array.from({length:28},(_,i)=>i+1).map(n => `<button class="${S.settings.payday===n?'on':''}" data-n="${n}" style="padding:10px 0;font-size:14px">${n}</button>`).join('')}</div>`, root => {
@@ -2807,6 +3133,7 @@ function walletBalanceIn(w, txs) {
     if (t.type === 'income' && t.walletId === w.id) b += t.amount;
     if (t.type === 'expense' && t.walletId === w.id) b -= t.amount;
     if (t.type === 'adjust' && t.walletId === w.id) b += t.amount;
+    if (t.type === 'save' && t.walletId === w.id) b -= t.amount;
     if (t.type === 'transfer') { if (t.walletId === w.id) b -= t.amount; if (t.toWalletId === w.id) b += t.amount; }
   }
   return b;
@@ -2859,6 +3186,11 @@ document.addEventListener('click', e => {
   else if (a === 'editasset') assetSheet(S.assets.find(x => x.id === b.dataset.id));
   else if (a === 'editdebt') debtSheet(S.debts.find(x => x.id === b.dataset.id));
   else if (a === 'payday') paydaySheet();
+  else if (a === 'buddy') buddySheet();
+  else if (a === 'clearwallet') { ui.wallet = 'all'; render(); }
+  else if (a === 'walletTx') { ui.wallet = b.dataset.id; ui.tab = 'tx'; ui.month = ymOf(today()); closeSheet(); render(); scrollTo(0, 0); }
+  else if (a === 'reminders') reminderSheet();
+  else if (a === 'billcal') calendarSheet(S.bills.map(billEvent), 'Pengingat tagihan');
   else if (a === 'pickwallet') walletPicker();
   else if (a === 'haptic') { S.settings.noHaptic = !S.settings.noHaptic; persist(); render(); if (!S.settings.noHaptic) haptic(); }
   else if (a === 'sound') { S.settings.noSound = !S.settings.noSound; persist(); render(); if (!S.settings.noSound) SFX.success(); }

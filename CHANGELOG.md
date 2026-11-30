@@ -1,5 +1,17 @@
 # Catatan perubahan Dompetku
 
+## v24
+
+- Pengingat utang-piutang: banner di Transaksi saat jatuh tempo dalam 3 hari, dan bisa dimasukkan ke kalender HP atau Google Calendar.
+- Teman Dompetku: pilih Kepeng, Tunas, Tetes, atau Kapas. Dia menyapa, mengingatkan tagihan dan utang, serta bereaksi saat kamu mencatat.
+
+## v23
+
+- Filter dompet sekarang juga menyaring Rapor, Kalender, dan Usaha. Ada penanda filter yang bisa langsung dihapus.
+- Dompet di Akun menampilkan 5 transaksi terakhir dan tombol Lihat semua transaksi dompet itu.
+- Setor tabungan memilih dompet asal: saldo dompet berkurang, uang masuk ke target. Ambil tabungan mengembalikan ke dompet pilihan. Tidak dihitung sebagai pengeluaran.
+- Pengingat lewat kalender HP (.ics) atau Google Calendar: catat harian, review mingguan, hari uang masuk, setiap tagihan, dan tenggat target.
+
 ## v22
 
 - Tombol pilih dompet (Semua) di kanan atas diperbaiki: sekarang membuka daftar dompet lengkap dengan logo, saldo, dan jumlah transaksi bulan ini.
