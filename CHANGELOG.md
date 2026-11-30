@@ -1,5 +1,28 @@
 # Catatan perubahan Dompetku
 
+## v19
+
+- Kembali memakai susunan folder (icons, splash, fonts) seperti v15, dengan semua fitur v16 sampai v18: tutorial pengenalan, tur interaktif, dan judul yang tidak terpotong.
+
+## v18
+
+- Tur interaktif 13 langkah: bagian yang perlu diketuk disorot, dan langkah berikutnya muncul setelah kamu mengetuknya. Bisa dimulai dari akhir tutorial atau lewat Atur, lalu Tur interaktif.
+
+## v17
+
+- Tutorial 6 langkah saat pertama kali membuka aplikasi yang sudah terpasang. Bisa dilewati, dan bisa dibuka lagi lewat Atur, lalu Tutorial.
+
+## v16
+
+- Semua file sekarang satu tingkat tanpa subfolder. Huruf dan ikon menu tertanam di index.html, jadi tidak ada lagi tanda tanya atau ikon hilang.
+- Logo diberi nama file baru supaya iPhone mengambil versi terbaru.
+
+## v16
+
+- Semua file sekarang ada di satu tempat tanpa folder, jadi bisa diupload dari HP atau laptop sekaligus.
+- Huruf dan ikon menu disimpan langsung di dalam index.html, tidak perlu folder icons dan fonts lagi.
+- Logo baru memakai nama file baru (logo-180.png dan seterusnya).
+
 ## 29 November 2026 (v14)
 
 - Sembunyikan saldo sekarang terpisah: satu untuk Transaksi (juga Dashboard dan Ringkasan), satu untuk Akun. Tombol mata baru di pojok kiri atas halaman Akun.
