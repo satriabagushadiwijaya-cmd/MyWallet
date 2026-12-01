@@ -1,5 +1,10 @@
 # Catatan perubahan Dompetku
 
+## v27
+
+- Memilih teman sekarang wajib. Pengguna baru memilihnya di tutorial (langkah ini tidak bisa dilewati), dan pengguna lama langsung diminta memilih setelah update.
+- Pilihan Tanpa teman dihapus. Teman tetap bisa diganti di Atur, Teman Dompetku.
+
 ## v26
 
 - Enam teman keuangan baru dengan warna yang serasi dengan aplikasi: Tunas (memegang koin), Pintar (memegang grafik), Kapas (memegang hati), Tetes (memegang dompet), Kepeng (memegang koin), dan Domi (memegang uang kertas).

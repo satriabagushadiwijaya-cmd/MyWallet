@@ -1070,6 +1070,16 @@ body:has(.ob) .buddy,body:has(.tour) .buddy,body:has(#layer .sheet) .buddy{displ
 .bd-prop{transform-box:fill-box;transform-origin:50% 100%;animation:bdProp 3.4s ease-in-out infinite}
 @keyframes bdProp{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
 @media (prefers-reduced-motion:reduce){.bd-prop{animation:none}}
+
+.bd-force{position:fixed;inset:0;z-index:175;background:var(--bg);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);animation:fade .35s}
+.bd-force.out{opacity:0;transition:opacity .3s}
+.bd-force::before{content:"";position:fixed;inset:-30% -30% auto;height:60%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sage) 20%,transparent),transparent);pointer-events:none}
+.bf-in{position:relative;max-width:480px;margin:0 auto}
+.bf-in h2{font-family:var(--serif);font-weight:560;font-variation-settings:"SOFT" 100;font-size:30px;margin:6px 0 6px;letter-spacing:-.02em}
+.bf-in>p{margin:0 0 14px;line-height:1.5}
+.bf-in .btn:disabled,.ob-actions .btn:disabled{opacity:.5;box-shadow:none}
+.ob-bd.nudge{animation:shake .4s}
+body:has(.bd-force) .buddy{display:none}
 </style>
 </head>
 <body>
@@ -1522,7 +1532,6 @@ function viewDash() {
       <div class="safe-bar"><div class="bar"><i style="width:${pct}%"></i></div><span class="num">${left < 0 ? 'Lewat ' + rp(-left, 'bal') : rp(spentToday, hide) + ' terpakai hari ini'}</span></div>
       <div class="tri"><div><small>Sampai gajian</small><b class="num">${rp(free, 'bal')}</b></div><div><small>Tagihan</small><b class="num">${rp(billsDue, hide)}</b></div><div><small>Untuk target</small><b class="num">${rp(saved, hide)}</b></div></div>
     </section>
-    ${S.settings.buddy === undefined ? rowCard('buddy', `<span class="bd-mini">${buddySVG('tunas', 'happy')}</span>`, 'Pilih teman yang menemanimu', 'Enam teman keuangan: Tunas, Pintar, Kapas, Tetes, Kepeng, dan Domi. Dia menyapa, mengingatkan, dan ikut senang') : ''}
     ${healthCard()}
     ${S.tx.length ? achCard() : ''}
     ${planCard()}
@@ -2727,21 +2736,25 @@ function onboarding(replay) {
   const track = el.querySelector('.ob-track'), slides = [...el.querySelectorAll('.ob-slide')], dots = [...el.querySelectorAll('.ob-dots i')];
   const finish = (then) => {
     S.settings.onboarded = true; persist();
-    el.classList.add('out'); setTimeout(() => { el.remove(); render(); then && then(); }, 320);
+    el.classList.add('out'); setTimeout(() => { el.remove(); render(); requireBuddy(); then && then(); }, 320);
   };
+  const bdIdx = OB_SLIDES.findIndex(x => x.buddy), hasBd = () => !!BUDDIES[S.settings.buddy];
   const go = n => {
-    i = Math.max(0, Math.min(OB_SLIDES.length - 1, n));
+    n = Math.max(0, Math.min(OB_SLIDES.length - 1, n));
+    if (n > bdIdx && !hasBd()) { n = bdIdx; if (i === bdIdx) { const g = el.querySelector('.ob-bd'); g && (g.classList.remove('nudge'), void g.offsetWidth, g.classList.add('nudge')); toast('Pilih satu teman dulu ya'); } }
+    i = n;
     track.style.transform = `translateX(${-i * 100}%)`;
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     dots.forEach((d, k) => d.classList.toggle('on', k === i));
     el.querySelector('.ob-count').textContent = `${i + 1} dari ${OB_SLIDES.length}`;
-    el.querySelector('.ob-skip').style.visibility = OB_SLIDES[i].last ? 'hidden' : '';
+    el.querySelector('.ob-skip').style.visibility = OB_SLIDES[i].last || (i === bdIdx && !hasBd()) ? 'hidden' : '';
     const acts = el.querySelector('.ob-actions');
     if (OB_SLIDES[i].last) {
       acts.innerHTML = `<button class="btn" data-ob="tour">Coba langsung, dipandu langkah demi langkah</button>
         <div class="ob-links"><button data-ob="start">${replay ? 'Selesai' : 'Langsung pakai saja'}</button>${replay ? '' : `<button data-ob="restore">${LI.download}Pulihkan data cadangan</button><button data-ob="payday">${LI.cal}Atur tanggal uang masuk</button>`}</div>`;
     } else {
-      acts.innerHTML = `${i ? '<button class="ob-back" data-ob="back" aria-label="Sebelumnya">' + I.l + '</button>' : ''}<button class="btn" data-ob="next">Lanjut</button>`;
+      const lock = i === bdIdx && !hasBd();
+      acts.innerHTML = `${i ? '<button class="ob-back" data-ob="back" aria-label="Sebelumnya">' + I.l + '</button>' : ''}<button class="btn" data-ob="next" ${lock ? 'disabled' : ''}>${lock ? 'Pilih teman dulu' : 'Lanjut'}</button>`;
     }
   };
   el.addEventListener('click', e => {
@@ -2750,6 +2763,7 @@ function onboarding(replay) {
       S.settings.buddy = bd.dataset.obbd; persist(); if (typeof feel === 'function') feel('toggle');
       el.querySelectorAll('[data-obbd]').forEach(x => { const on = x === bd; x.classList.toggle('on', on); x.querySelector('span').innerHTML = buddySVG(x.dataset.obbd, on ? 'happy' : 'idle'); });
       const cap = el.querySelector('.ob-slide.on p'); if (cap) cap.textContent = `Hai, aku ${BUDDIES[bd.dataset.obbd].name}! ${BUDDIES[bd.dataset.obbd].line}`;
+      go(i);
       return;
     }
     const b = e.target.closest('[data-ob]'); if (!b) return;
@@ -2761,7 +2775,7 @@ function onboarding(replay) {
     else if (k === 'tour') finish(() => setTimeout(startTour, 200));
     else if (k === 'payday') finish(() => paydaySheet());
   });
-  el.querySelector('.ob-skip').onclick = () => finish();
+  el.querySelector('.ob-skip').onclick = () => hasBd() ? finish() : go(bdIdx);
   // swipe between slides
   let x0 = null, y0 = 0, dx = 0, lock = null;
   track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null; track.style.transition = 'none'; }, {passive: true});
@@ -2910,7 +2924,7 @@ function tourDone() {
 
 /* ---------- back button (Android) ---------- */
 let backGuard = false, ignorePop = false;
-const backable = () => !!($('#layer .sheet') || document.querySelector('.ach-pop, .ob, .tour') || ui.tab !== 'tx');
+const backable = () => !!($('#layer .sheet') || document.querySelector('.ach-pop, .ob, .tour, .bd-force') || ui.tab !== 'tx');
 function syncBack() {
   const need = backable();
   if (need && !backGuard) { try { history.pushState({dk: 1}, ''); backGuard = true; } catch {} }
@@ -2918,6 +2932,7 @@ function syncBack() {
 }
 addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; return; }
+  if (document.querySelector('.bd-force')) { backGuard = false; setTimeout(syncBack, 50); return; }
   backGuard = false;
   const pop = document.querySelector('.ach-pop .btn');
   if (pop) pop.click();
@@ -3239,6 +3254,34 @@ function notifSheet() {
     });
   });
 }
+function requireBuddy() {
+  if (BUDDIES[S.settings.buddy] || document.querySelector('.ob, .bd-force')) return;
+  const updated = S.tx.length > 0 || S.settings.onboarded;
+  let pick = null;
+  const el = document.createElement('div'); el.className = 'bd-force'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pilih karaktermu');
+  el.innerHTML = `<div class="bf-in">
+    <div class="eyebrow" style="color:var(--sage)">${updated ? 'Baru di Dompetku' : 'Satu langkah lagi'}</div>
+    <h2>Pilih karaktermu!</h2>
+    <p class="muted">${updated ? 'Sekarang ada teman yang menemanimu mengelola uang: menyapa, mengingatkan tagihan dan utang, dan ikut senang saat kamu konsisten.' : 'Teman keuanganmu, dengan gaya yang paling kamu suka.'}</p>
+    <div class="bd-hero"><span class="bd-big">${buddySVG('tunas', 'idle')}</span><div><b class="bd-hn">Siapa temanmu?</b><span class="bd-hl">Ketuk salah satu karakter di bawah.</span></div></div>
+    <div class="bd-grid3">${Object.entries(BUDDIES).map(([k, b]) => `<button class="bd-pick" data-fbd="${k}"><span class="bd-ck">${I.check}</span><span class="bd-prev">${buddySVG(k, 'idle')}</span><b>${b.name}</b></button>`).join('')}</div>
+    <div class="field"><label for="bf-n">Panggil dia (opsional)</label><input id="bf-n" class="inp" maxlength="16" placeholder="Nama teman"></div>
+    <button class="btn" id="bf-go" disabled>Pilih teman dulu</button></div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll('[data-fbd]').forEach(b => b.onclick = () => {
+    pick = b.dataset.fbd;
+    el.querySelectorAll('[data-fbd]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.querySelector('.bd-prev').innerHTML = buddySVG(x.dataset.fbd, on ? 'happy' : 'idle'); });
+    const big = el.querySelector('.bd-big'); big.innerHTML = buddySVG(pick, 'happy'); big.classList.remove('jump'); void big.offsetWidth; big.classList.add('jump');
+    el.querySelector('.bd-hn').textContent = BUDDIES[pick].name; el.querySelector('.bd-hl').textContent = BUDDIES[pick].line;
+    el.querySelector('#bf-n').placeholder = BUDDIES[pick].name;
+    const go = el.querySelector('#bf-go'); go.disabled = false; go.textContent = `Lanjut dengan ${BUDDIES[pick].name}`;
+  });
+  el.querySelector('#bf-go').onclick = () => {
+    if (!pick) return;
+    S.settings.buddy = pick; S.settings.buddyName = el.querySelector('#bf-n').value.trim(); persist();
+    el.classList.add('out'); setTimeout(() => { el.remove(); buddyGreeted = true; render(); setTimeout(() => buddyReact('happy', `Hai! Aku ${buddyName()}. ${BUDDIES[pick].line}`, 5200), 400); }, 300);
+  };
+}
 function buddySheet() {
   const cur = S.settings.buddy;
   let pick = BUDDIES[cur] ? cur : 'tunas';
@@ -3247,7 +3290,7 @@ function buddySheet() {
     <div class="bd-grid3">${Object.entries(BUDDIES).map(([k, b]) => `<button class="bd-pick" data-bd="${k}"><span class="bd-ck">${I.check}</span><span class="bd-prev"></span><b>${b.name}</b></button>`).join('')}</div>
     <div class="field"><label for="bd-n">Panggil dia</label><input id="bd-n" class="inp" maxlength="16" value="${esc(S.settings.buddyName || '')}"></div>
     <button class="btn" id="bd-save">Lanjut dengan karakter ini</button>
-    <button class="btn ghost" id="bd-off" style="color:var(--muted)">${cur ? 'Tanpa teman' : 'Nanti saja'}</button>`, root => {
+`, root => {
     const mark = () => {
       root.querySelectorAll('[data-bd]').forEach(b => { const on = b.dataset.bd === pick; b.classList.toggle('on', on); b.querySelector('.bd-prev').innerHTML = buddySVG(b.dataset.bd, on ? 'happy' : 'idle'); });
       const big = root.querySelector('.bd-big'); big.innerHTML = buddySVG(pick, 'happy'); big.classList.remove('jump'); void big.offsetWidth; big.classList.add('jump');
@@ -3262,7 +3305,6 @@ function buddySheet() {
       ui.tab = ui.tab === 'set' ? 'tx' : ui.tab; buddyGreeted = true; render();
       setTimeout(() => buddyReact('happy', `Hai! Aku ${buddyName()}. ${BUDDIES[pick].line}`, 5200), 350);
     };
-    root.querySelector('#bd-off').onclick = () => { S.settings.buddy = null; persist(); closeSheet(); render(); };
   });
 }
 
@@ -3447,6 +3489,7 @@ if (!S.ach) { S.ach = {}; setTimeout(() => checkAch(true), 0); }
 autoBills();
 render();
 maybeOnboard();
+setTimeout(requireBuddy, 900);
 (() => {
   const q = new URLSearchParams(location.search), aksi = q.get('aksi'), tab = q.get('tab');
   if (!aksi && !tab) return;
