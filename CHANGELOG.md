@@ -1,5 +1,18 @@
 # Catatan perubahan Dompetku
 
+## v26
+
+- Enam teman keuangan baru dengan warna yang serasi dengan aplikasi: Tunas (memegang koin), Pintar (memegang grafik), Kapas (memegang hati), Tetes (memegang dompet), Kepeng (memegang koin), dan Domi (memegang uang kertas).
+- Tampilan Pilih karaktermu: pratinjau besar di atas dan pilihan 3×2 dengan tanda centang.
+
+## v25
+
+- Tutorial: ada langkah memilih teman, dan teman ikut menjelaskan setiap langkah tur interaktif.
+- Teman bisa digeser ke mana saja (posisinya diingat), berputar saat diketuk dua kali, dan senang saat ditahan (dielus).
+- Teman mengajak mencatat kalau hari ini belum ada catatan, lengkap dengan tombol Catat sekarang.
+- Lonceng sekarang membuka Notifikasi: tagihan, utang, budget, catatan harian, dan target, masing-masing dengan tombol aksi.
+- Pengingat di kalender HP ikut memakai nama dan suara temanmu.
+
 ## v24
 
 - Pengingat utang-piutang: banner di Transaksi saat jatuh tempo dalam 3 hari, dan bisa dimasukkan ke kalender HP atau Google Calendar.

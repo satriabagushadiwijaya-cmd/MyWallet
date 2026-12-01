@@ -1014,6 +1014,62 @@ body:has(.ob) .buddy,body:has(.tour) .buddy,body:has(#layer .sheet) .buddy{displ
 @keyframes bdLeaf{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
 @keyframes bdZ{0%{opacity:0;transform:translate(0,4px)}50%{opacity:1}100%{opacity:0;transform:translate(4px,-8px)}}
 @media (prefers-reduced-motion:reduce){.bd-btn,.bd-eyes,.bd-leaf,.bd-z,.bd-pick.on .bd-prev{animation:none!important}}
+
+.buddy.dragging .bd-btn{animation:none;transform:scale(1.12) rotate(-6deg);filter:drop-shadow(0 14px 16px rgba(0,0,0,.25))}
+.bd-btn{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.bd-btn.spin{animation:bdSpin .8s var(--spring)}
+.bd-btn.peek{animation:bdPeek 1.6s ease-in-out}
+.bd-bubble{pointer-events:auto}
+.bd-bubble:not(.on){pointer-events:none}
+.bd-acts:empty{display:none}
+.bd-acts{display:block;margin-top:8px}
+.bd-acts button{padding:7px 12px;border-radius:11px;background:var(--sage);color:var(--on-hero);font-weight:700;font-size:13px}
+.buddy.right .bd-bubble{left:auto;right:8px;border-radius:18px 18px 6px 18px;transform-origin:100% 100%}
+.buddy.below .bd-bubble{bottom:auto;top:84px;border-radius:6px 18px 18px 18px;transform-origin:0 0}
+.buddy.right.below .bd-bubble{border-radius:18px 6px 18px 18px;transform-origin:100% 0}
+.bd-heart{position:fixed;z-index:30;color:#F48A9B;font-size:18px;pointer-events:none;animation:bdHeart 1.4s ease-out forwards}
+.nt-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.nt-bd{width:64px;height:64px;flex:none;animation:bdBob 3s ease-in-out infinite}
+.nt-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.nt-ic{width:40px;height:40px;border-radius:13px;background:var(--surface-2);display:grid;place-items:center;font-size:19px;flex:none}
+.nt-t{flex:1;font-size:14.5px;line-height:1.45}
+.nt-act{flex:none;padding:8px 12px;border-radius:12px;background:var(--sage-soft);color:var(--sage);font-weight:700;font-size:13px}
+.ob-bd{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.ob-bd button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:22px;background:var(--surface);border:2px solid transparent;box-shadow:var(--shadow-sm);transition:transform .45s var(--spring),border-color .2s}
+.ob-bd button.on{border-color:var(--sage);background:var(--sage-soft)}
+.ob-bd button.on span{animation:bdJump .7s var(--spring)}
+.ob-bd span{width:78px;height:78px;display:block}
+.ob-bd b{font-family:var(--serif);font-weight:560;font-size:17px}
+.tour-tip.has-bd{padding-left:84px}
+.tt-bd{display:none}
+.tour-tip.has-bd .tt-bd{display:block;position:absolute;left:10px;top:14px;width:64px;height:64px}
+.tt-bd.jump{animation:bdJump .7s var(--spring)}
+.tt-done-bd{width:110px;height:110px;position:relative;z-index:1;animation:medalIn .9s var(--spring) both .1s}
+@keyframes bdSpin{0%{transform:rotate(0) scale(1)}60%{transform:rotate(380deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes bdPeek{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) translateX(-3px)}60%{transform:rotate(9deg) translateX(3px)}}
+@keyframes bdHeart{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+.ob{overflow:clip}
+.ob-track{overflow:visible}
+
+.bd-hero{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:24px;background:var(--sage-soft);margin-bottom:12px}
+.bd-big{width:112px;height:112px;flex:none}
+.bd-big.jump{animation:bdJump .7s var(--spring)}
+.bd-hero b{display:block;font-family:var(--serif);font-weight:560;font-size:24px;font-variation-settings:"SOFT" 100}
+.bd-hero span:not(.bd-big){display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
+.bd-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bd-grid3 .bd-pick{position:relative;padding:8px 4px 10px;gap:2px}
+.bd-grid3 .bd-prev{width:72px;height:72px}
+.bd-grid3 .bd-pick b{font-size:15px}
+.bd-ck{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .45s var(--spring)}
+.bd-ck svg{width:11px}
+.bd-pick.on .bd-ck,.ob-bd button.on .bd-ck{transform:scale(1)}
+.ob-bd{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.ob-bd button{position:relative;padding:8px 4px 10px!important}
+.ob-bd span{width:68px!important;height:68px!important}
+.ob-bd b{font-size:15px!important}
+.bd-prop{transform-box:fill-box;transform-origin:50% 100%;animation:bdProp 3.4s ease-in-out infinite}
+@keyframes bdProp{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.bd-prop{animation:none}}
 </style>
 </head>
 <body>
@@ -1383,7 +1439,7 @@ function viewTx() {
   const groups = {}; shown.forEach(t => (groups[t.date] ||= []).push(t));
   const soon = upcomingBills().some(x => x.due <= isoDay(new Date(Date.now() + 3 * 864e5))) || debtsDue(3).length > 0;
   return `<header class="top"><h1>Transaksi</h1>
-      <button class="icon-btn" data-act="bills" aria-label="Tagihan">${I.bell}${soon ? '<i class="ping"></i>' : ''}</button>
+      <button class="icon-btn" data-act="notif" aria-label="Notifikasi">${I.bell}${soon ? '<i class="ping"></i>' : ''}</button>
       <button class="icon-btn" data-act="togglesearch" aria-label="Cari">${I.search}</button>
       ${walletPill()}</header>
     ${ui.showSearch ? `<input class="inp search" id="q" placeholder="Cari di semua bulan" value="${esc(ui.query)}">` : ''}
@@ -1456,7 +1512,7 @@ function viewDash() {
   const left = allowance - spentToday;
   return `<header class="top"><h1 class="h-sm">Dashboard</h1>
       <button class="icon-btn fill" data-act="add" data-type="expense" aria-label="Catat transaksi">${I.updown}</button>
-      <button class="icon-btn" data-act="bills" aria-label="Tagihan">${I.bell}</button></header>
+      <button class="icon-btn" data-act="notif" aria-label="Notifikasi">${I.bell}${buddyNotes().some(n => n.mood === 'worried') ? '<i class="ping"></i>' : ''}</button></header>
     ${nudgeCard()}
     <section class="hero safe">
       <div class="safe-top"><div><div class="eyebrow light">Aman dibelanjakan hari ini</div>
@@ -1466,7 +1522,7 @@ function viewDash() {
       <div class="safe-bar"><div class="bar"><i style="width:${pct}%"></i></div><span class="num">${left < 0 ? 'Lewat ' + rp(-left, 'bal') : rp(spentToday, hide) + ' terpakai hari ini'}</span></div>
       <div class="tri"><div><small>Sampai gajian</small><b class="num">${rp(free, 'bal')}</b></div><div><small>Tagihan</small><b class="num">${rp(billsDue, hide)}</b></div><div><small>Untuk target</small><b class="num">${rp(saved, hide)}</b></div></div>
     </section>
-    ${S.settings.buddy === undefined ? rowCard('buddy', `<span class="bd-mini">${buddySVG('kepeng', 'happy')}</span>`, 'Pilih teman yang menemanimu', 'Kepeng, Tunas, Tetes, atau Kapas. Dia menyapa, mengingatkan, dan ikut senang saat kamu konsisten') : ''}
+    ${S.settings.buddy === undefined ? rowCard('buddy', `<span class="bd-mini">${buddySVG('tunas', 'happy')}</span>`, 'Pilih teman yang menemanimu', 'Enam teman keuangan: Tunas, Pintar, Kapas, Tetes, Kepeng, dan Domi. Dia menyapa, mengingatkan, dan ikut senang') : ''}
     ${healthCard()}
     ${S.tx.length ? achCard() : ''}
     ${planCard()}
@@ -1652,7 +1708,7 @@ function viewSet() {
   const row = (act, ic, t, s, right = I.chev, extra = '') => `<button class="set-row" data-act="${act}" ${extra}><span class="ic">${ic}</span><span class="mid"><b>${t}</b><div class="s">${s}</div></span>${right}</button>`;
   return `<header class="top center"><span class="hsp"></span><h1>Pengaturan</h1><span class="hsp"></span></header>
     <div class="sgroup">
-      ${row('buddy', `<span class="bd-mini">${S.settings.buddy ? buddySVG(S.settings.buddy, 'happy') : buddySVG('kepeng')}</span>`, 'Teman Dompetku', S.settings.buddy ? `${buddyName()} menemanimu` : 'Pilih teman yang menemanimu mencatat')}
+      ${row('buddy', `<span class="bd-mini">${S.settings.buddy ? buddySVG(S.settings.buddy, 'happy') : buddySVG('tunas')}</span>`, 'Teman Dompetku', S.settings.buddy ? `${buddyName()} menemanimu` : 'Pilih teman yang menemanimu mencatat')}
       ${row('reminders', CT(LI.cal), 'Pengingat & kalender', 'Catat harian, tagihan, dan gajian masuk ke kalender HP')}
       ${row('payday', T('payday'), 'Tanggal uang masuk', `Setiap tanggal ${S.settings.payday}`)}
       ${row('bills', T('bills'), 'Tagihan rutin', S.bills.length ? S.bills.length + ' tagihan tiap bulan' : 'Atur dan kelola pembayaran berulang')}
@@ -2653,6 +2709,8 @@ const OB_SLIDES = [
    art:() => `<div class="ob-mock ob-plan">${[['Kebutuhan', 50, 'var(--sage)', 72], ['Keinginan', 30, 'var(--gold)', 48], ['Tabungan', 20, 'var(--blue)', 90]].map(([l, p, c, f], i) => `<div class="ob-pr"><div><span><i style="background:${c}"></i>${l}</span><small>${p}%</small></div><div class="ob-bar"><i style="background:${c};--w:${f}%;--d:${200 + i * 150}ms"></i></div></div>`).join('')}</div>`},
   {t:'Pantau dan bertumbuh', d:'Lihat rapor bulanan dan skor kesehatan keuangan. Setiap kali mencatat kamu mendapat afirmasi, dan kebiasaan baik membuka medali.',
    art:() => `<div class="ob-mock ob-grow"><div class="ob-ring">${scoreRing(82, 104)}</div><div class="ob-medals">${['seed', 'flame', 'star'].map((k, i) => `<span class="medal" style="--d:${400 + i * 160}ms">${AI[k]}</span>`).join('')}</div></div>`},
+  {t:'Pilih teman yang menemanimu', d:'Dia akan menemanimu selama tutorial, menyapa setiap hari, dan mengingatkan tagihan serta utang. Bisa diganti kapan saja.', buddy:true,
+   art:() => `<div class="ob-bd">${Object.entries(BUDDIES).map(([k, b]) => `<button type="button" data-obbd="${k}" class="${S.settings.buddy === k ? 'on' : ''}"><i class="bd-ck">${I.check}</i><span>${buddySVG(k, S.settings.buddy === k ? 'happy' : 'idle')}</span><b>${b.name}</b></button>`).join('')}</div>`},
   {t:'Datamu aman, bahkan offline', d:'Dompetku tetap jalan tanpa internet. Karena data hanya ada di HP ini, cadangkan rutin lewat Atur, lalu Cadangkan data.', last:true,
    art:() => `<div class="ob-shield"><span class="ob-sh">${LI.shield}</span><span class="ob-cloud">${LI.cloud}</span></div>`},
 ];
@@ -2669,7 +2727,7 @@ function onboarding(replay) {
   const track = el.querySelector('.ob-track'), slides = [...el.querySelectorAll('.ob-slide')], dots = [...el.querySelectorAll('.ob-dots i')];
   const finish = (then) => {
     S.settings.onboarded = true; persist();
-    el.classList.add('out'); setTimeout(() => { el.remove(); then && then(); }, 320);
+    el.classList.add('out'); setTimeout(() => { el.remove(); render(); then && then(); }, 320);
   };
   const go = n => {
     i = Math.max(0, Math.min(OB_SLIDES.length - 1, n));
@@ -2687,6 +2745,13 @@ function onboarding(replay) {
     }
   };
   el.addEventListener('click', e => {
+    const bd = e.target.closest('[data-obbd]');
+    if (bd) {
+      S.settings.buddy = bd.dataset.obbd; persist(); if (typeof feel === 'function') feel('toggle');
+      el.querySelectorAll('[data-obbd]').forEach(x => { const on = x === bd; x.classList.toggle('on', on); x.querySelector('span').innerHTML = buddySVG(x.dataset.obbd, on ? 'happy' : 'idle'); });
+      const cap = el.querySelector('.ob-slide.on p'); if (cap) cap.textContent = `Hai, aku ${BUDDIES[bd.dataset.obbd].name}! ${BUDDIES[bd.dataset.obbd].line}`;
+      return;
+    }
     const b = e.target.closest('[data-ob]'); if (!b) return;
     const k = b.dataset.ob;
     if (k === 'next') go(i + 1);
@@ -2747,7 +2812,7 @@ function startTour() {
   ui.tab = 'tx'; ui.month = ymOf(today()); ui.query = ''; ui.showSearch = false; render(); scrollTo(0, 0);
   const root = document.createElement('div'); root.className = 'tour';
   root.innerHTML = `<div class="tb t1"></div><div class="tb t2"></div><div class="tb t3"></div><div class="tb t4"></div><div class="tour-hole"></div>
-    <div class="tour-tip" role="dialog" aria-live="polite"><div class="tt-head"><span class="tt-n num"></span><button class="tt-skip">Lewati tur</button></div><b class="tt-t"></b><p class="tt-d"></p><div class="tt-act"></div><i class="tt-arrow"></i></div>`;
+    <div class="tour-tip" role="dialog" aria-live="polite"><span class="tt-bd"></span><div class="tt-head"><span class="tt-n num"></span><button class="tt-skip">Lewati tur</button></div><b class="tt-t"></b><p class="tt-d"></p><div class="tt-act"></div><i class="tt-arrow"></i></div>`;
   document.body.appendChild(root);
   tourState = {root, i: -1, el: null, raf: 0, missing: 0, cleanup: []};
   root.querySelector('.tt-skip').onclick = () => endTour();
@@ -2771,6 +2836,9 @@ function tourStep(n) {
   const tip = st.root.querySelector('.tour-tip');
   tip.querySelector('.tt-n').textContent = `Langkah ${n + 1} dari ${TOUR.length}`;
   tip.querySelector('.tt-t').textContent = s.t; tip.querySelector('.tt-d').textContent = s.d;
+  const tb = tip.querySelector('.tt-bd'), bk = S.settings.buddy;
+  tip.classList.toggle('has-bd', !!BUDDIES[bk]);
+  if (BUDDIES[bk]) { tb.innerHTML = buddySVG(bk, s.info ? 'idle' : 'happy'); tb.classList.remove('jump'); void tb.offsetWidth; tb.classList.add('jump'); tip.querySelector('.tt-t').textContent = `${buddyName()}: ${s.t}`; }
   const act = tip.querySelector('.tt-act');
   act.innerHTML = s.info ? '<button class="btn tt-next">Lanjut</button>' : s.input ? '<button class="btn tt-next" disabled>Lanjut</button>' : `<span class="tt-hint">${I.r}Ketuk area yang disorot</span>`;
   const nx = act.querySelector('.tt-next'); if (nx) nx.onclick = () => tourStep(n + 1);
@@ -2834,8 +2902,9 @@ function placeTour(r) {
 function tourDone() {
   const st = tourState; endTour();
   const el = document.createElement('div'); el.className = 'ach-pop';
-  el.innerHTML = `<div class="ach-card"><div class="ach-glow"></div><span class="medal">${AI.star}</span><div class="eyebrow" style="margin-top:16px">Tur selesai</div><h3>Kamu siap!</h3><p>Sekarang kamu tahu cara mencatat, menyembunyikan saldo, melihat jatah harian, mengelola dompet, dan mencadangkan data.</p><button class="btn">Mulai</button></div>`;
-  document.body.appendChild(el); setTimeout(() => sparkleAt(el.querySelector('.medal').getBoundingClientRect()), 300);
+  const bk = BUDDIES[S.settings.buddy] ? S.settings.buddy : null;
+  el.innerHTML = `<div class="ach-card"><div class="ach-glow"></div>${bk ? `<span class="tt-done-bd">${buddySVG(bk, 'happy')}</span>` : `<span class="medal">${AI.star}</span>`}<div class="eyebrow" style="margin-top:16px">Tur selesai</div><h3>${bk ? `Kamu siap! Kata ${esc(buddyName())}` : 'Kamu siap!'}</h3><p>Sekarang kamu tahu cara mencatat, menyembunyikan saldo, melihat jatah harian, mengelola dompet, dan mencadangkan data.</p><button class="btn">Mulai</button></div>`;
+  document.body.appendChild(el); setTimeout(() => sparkleAt((el.querySelector('.medal') || el.querySelector('.tt-done-bd')).getBoundingClientRect()), 300);
   el.querySelector('.btn').onclick = () => { el.classList.add('out'); setTimeout(() => { el.remove(); ui.tab = 'tx'; render(); }, 250); };
 }
 
@@ -2885,7 +2954,12 @@ function debtEvent(d) {
 }
 const debtsDue = (days = 3) => S.debts.filter(d => !d.paid && d.due && d.due <= isoDay(new Date(Date.now() + days * 864e5)));
 function goalEvent(g) { const d = new Date(g.deadline + 'T09:00'); return {key:'goal_' + g.id, title:`Tenggat target ${g.name}`, when:`${d.getDate()} ${MONTHS_FULL[d.getMonth()]} ${d.getFullYear()}, diingatkan 3 hari sebelumnya`, desc:`Target ${rp(g.target)}. Cek progresnya di Dompetku.`, start:d, alarms:[4320, 0]}; }
+function buddyVoice(e) {
+  const k = S.settings.buddy; if (!k || !BUDDIES[k]) return e;
+  return Object.assign({}, e, {title: `${BUDDY_EMO[k]} ${buddyName()}: ${e.title}`, desc: `Hai, ini ${buddyName()}! ${e.desc}`});
+}
 function buildICS(events) {
+  events = events.map(buddyVoice);
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dompetku//ID', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   events.forEach(e => {
     L.push('BEGIN:VEVENT', `UID:${e.key}-${Date.now().toString(36)}@dompetku`, `DTSTAMP:${stamp}`, `DTSTART:${icsDT(e.start)}`, 'DURATION:PT15M', `SUMMARY:${icsEsc(e.title)}`, `DESCRIPTION:${icsEsc(e.desc + '\n' + appUrl())}`, `URL:${appUrl()}`);
@@ -2897,6 +2971,7 @@ function buildICS(events) {
   return L.join('\r\n');
 }
 function gcalUrl(e) {
+  e = buddyVoice(e);
   const end = new Date(e.start.getTime() + 15 * 60000), q = new URLSearchParams({action:'TEMPLATE', text:e.title, dates:`${icsDT(e.start)}/${icsDT(end)}`, details:e.desc + '\n' + appUrl(), ctz:'Asia/Jakarta'});
   if (e.rrule) q.set('recur', 'RRULE:' + e.rrule);
   return 'https://calendar.google.com/calendar/render?' + q.toString();
@@ -2949,125 +3024,243 @@ function reminderSheet() {
 
 /* ---------- companion character ("Teman Dompetku") ---------- */
 const BUDDIES = {
-  kepeng: {name: 'Kepeng', line: 'Koin kecil yang rajin menghitung', face: [50, 58]},
-  tunas: {name: 'Tunas', line: 'Tumbuh pelan-pelan bareng tabunganmu', face: [50, 64]},
-  tetes: {name: 'Tetes', line: 'Tenang, setetes demi setetes', face: [50, 64]},
-  kapas: {name: 'Kapas', line: 'Lembut dan selalu menyemangati', face: [50, 60]},
+  tunas: {name: 'Tunas', line: 'Tumbuh bersama, lebih baik setiap hari.', emo: '🌱'},
+  pintar: {name: 'Pintar', line: 'Atur lebih cerdas, capai lebih jauh.', emo: '📊'},
+  kapas: {name: 'Kapas', line: 'Tenang selalu, meski di akhir bulan.', emo: '☁️'},
+  tetes: {name: 'Tetes', line: 'Sedikit demi sedikit, jadi besar.', emo: '💧'},
+  kepeng: {name: 'Kepeng', line: 'Kelola dengan bijak, nikmati dengan tenang.', emo: '🪙'},
+  domi: {name: 'Domi', line: 'Dompetmu, sahabat setiap langkah.', emo: '💵'},
 };
-function buddyFace(mood, cx, cy) {
-  const ink = '#2B2420', blush = `<ellipse cx="${cx - 19}" cy="${cy + 7}" rx="6" ry="3.6" fill="#F48A9B" opacity=".6"/><ellipse cx="${cx + 19}" cy="${cy + 7}" rx="6" ry="3.6" fill="#F48A9B" opacity=".6"/>`;
-  const eye = (x, r = 4.4) => `<ellipse cx="${x}" cy="${cy}" rx="${r * .8}" ry="${r}" fill="${ink}"/><circle cx="${x + 1.3}" cy="${cy - 1.6}" r="1.3" fill="#fff"/>`;
+// palette tuned to the app: sage, cream, muted lavender and blue, coin gold, deep forest
+const BPAL = {
+  tunas: {a: '#C4E2CC', b: '#78A888', line: '#4F7F62', arm: '#6C9C7C', ink: '#24302A'},
+  pintar: {a: '#FFFBF1', b: '#E6DAC0', line: '#BFAE86', arm: '#DCCDAA', ink: '#2B2620'},
+  kapas: {a: '#F7F3FD', b: '#D9CDEE', line: '#AE9FD0', arm: '#CFC1E8', ink: '#2B2633'},
+  tetes: {a: '#DCEBF8', b: '#97BBDD', line: '#6F96BF', arm: '#8AB0D6', ink: '#1F2A36'},
+  kepeng: {a: '#FBE6A6', b: '#DDB04F', line: '#B88A33', arm: '#D3A447', ink: '#3A2A10'},
+  domi: {a: '#6E987D', b: '#3B634E', line: '#2A4A3A', arm: '#4A735D', ink: '#14231B'},
+};
+function buddyFace(mood, cx, cy, ink = '#2B2420') {
+  const blush = `<ellipse cx="${cx - 15}" cy="${cy + 6}" rx="5" ry="3" fill="#F29AA6" opacity=".55"/><ellipse cx="${cx + 15}" cy="${cy + 6}" rx="5" ry="3" fill="#F29AA6" opacity=".55"/>`;
+  const eye = (x, r = 3.6) => `<ellipse cx="${x}" cy="${cy}" rx="${r * .78}" ry="${r}" fill="${ink}"/><circle cx="${x + 1.1}" cy="${cy - 1.4}" r="1.1" fill="#fff"/>`;
   let eyes, mouth, extra = '';
   if (mood === 'happy') {
-    eyes = `<path d="M${cx - 15} ${cy + 1} q4 -6 8 0 M${cx + 7} ${cy + 1} q4 -6 8 0" stroke="${ink}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
-    mouth = `<path d="M${cx - 6} ${cy + 7} q6 9 12 0 z" fill="#E4627B" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>`;
+    eyes = `<path d="M${cx - 12} ${cy + 1} q3.5 -5 7 0 M${cx + 5} ${cy + 1} q3.5 -5 7 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M${cx - 4.5} ${cy + 5.5} q4.5 7 9 0 z" fill="#E36A7E" stroke="${ink}" stroke-width="1.4" stroke-linejoin="round"/>`;
   } else if (mood === 'worried') {
-    eyes = `<g class="bd-eyes">${eye(cx - 11, 3.6)}${eye(cx + 11, 3.6)}</g><path d="M${cx - 16} ${cy - 8} l7 2.5 M${cx + 16} ${cy - 8} l-7 2.5" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
-    mouth = `<path d="M${cx - 6} ${cy + 10} q3 -3 6 0 q3 3 6 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    eyes = `<g class="bd-eyes">${eye(cx - 9, 3)}${eye(cx + 9, 3)}</g><path d="M${cx - 13} ${cy - 7} l6 2 M${cx + 13} ${cy - 7} l-6 2" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+    mouth = `<path d="M${cx - 5} ${cy + 8} q2.5 -2.5 5 0 q2.5 2.5 5 0" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
   } else if (mood === 'sleepy') {
-    eyes = `<path d="M${cx - 15} ${cy} h8 M${cx + 7} ${cy} h8" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
-    mouth = `<ellipse cx="${cx}" cy="${cy + 9}" rx="2.6" ry="2" fill="${ink}"/>`;
-    extra = `<text class="bd-z" x="${cx + 22}" y="${cy - 16}" font-size="12" font-weight="800" fill="#9DBBA5" font-family="DM Sans, sans-serif">z</text>`;
+    eyes = `<path d="M${cx - 12} ${cy} q3.5 2.5 7 0 M${cx + 5} ${cy} q3.5 2.5 7 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    mouth = `<ellipse cx="${cx}" cy="${cy + 7}" rx="2.2" ry="1.7" fill="${ink}"/>`;
+    extra = `<text class="bd-z" x="${cx + 18}" y="${cy - 14}" font-size="11" font-weight="800" fill="#9DBBA5" font-family="DM Sans, sans-serif">z</text>`;
   } else if (mood === 'wow') {
-    eyes = `${eye(cx - 11, 5.4)}${eye(cx + 11, 5.4)}`;
-    mouth = `<ellipse cx="${cx}" cy="${cy + 10}" rx="4" ry="4.6" fill="#E4627B" stroke="${ink}" stroke-width="1.6"/>`;
+    eyes = `${eye(cx - 9, 4.4)}${eye(cx + 9, 4.4)}`;
+    mouth = `<ellipse cx="${cx}" cy="${cy + 8}" rx="3.2" ry="3.8" fill="#E36A7E" stroke="${ink}" stroke-width="1.4"/>`;
   } else {
-    eyes = `<g class="bd-eyes">${eye(cx - 11)}${eye(cx + 11)}</g>`;
-    mouth = `<path d="M${cx - 5} ${cy + 7} q5 5 10 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    eyes = `<g class="bd-eyes">${eye(cx - 9)}${eye(cx + 9)}</g>`;
+    mouth = `<path d="M${cx - 4} ${cy + 5.5} q4 4.5 8 0" stroke="${ink}" stroke-width="2.1" fill="none" stroke-linecap="round"/>`;
   }
   return blush + eyes + mouth + extra;
 }
+// little things each friend holds
+const PROPS = {
+  coin: (x, y, r = 11) => `<g class="bd-prop"><circle cx="${x}" cy="${y + 1.5}" r="${r}" fill="#A9781F"/><circle cx="${x}" cy="${y}" r="${r}" fill="#F3C85A" stroke="#B4842A" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r - 3}" fill="none" stroke="#FFE7A0" stroke-width="1.2"/><text x="${x}" y="${y + 3.4}" text-anchor="middle" font-size="${r * .82}" font-weight="800" fill="#9A6A12" font-family="DM Sans, sans-serif">Rp</text></g>`,
+  chart: (x, y) => `<g class="bd-prop"><rect x="${x - 12}" y="${y - 10}" width="24" height="19" rx="3.5" fill="#FFFFFF" stroke="#8FAE98" stroke-width="1.6"/><rect x="${x - 7.5}" y="${y - 1}" width="3.4" height="6" rx="1" fill="#9DBBA5"/><rect x="${x - 2}" y="${y - 4}" width="3.4" height="9" rx="1" fill="#7FA68C"/><rect x="${x + 3.5}" y="${y - 7}" width="3.4" height="12" rx="1" fill="#5E8A6E"/><path class="bd-trend" d="M${x - 8} ${y - 4} l5 -2.5 l5 -1.5 l5 -3" stroke="#E0AE3A" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`,
+  heart: (x, y) => `<g class="bd-prop"><path d="M${x} ${y + 9} c-12 -7 -14 -14 -10 -18 c3.5 -3.5 8 -2 10 1.5 c2 -3.5 6.5 -5 10 -1.5 c4 4 2 11 -10 18z" fill="#9DC3A8" stroke="#5E8A6E" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="${x - 4.5}" cy="${y - 3}" rx="2.4" ry="1.5" fill="#fff" opacity=".7"/></g>`,
+  wallet: (x, y) => `<g class="bd-prop"><rect x="${x - 12}" y="${y - 7}" width="24" height="17" rx="3.5" fill="#3E6B53" stroke="#24443A" stroke-width="1.6"/><path d="M${x - 9} ${y - 7} l3 -4 h12 l2 4" fill="#E9F1E5" stroke="#24443A" stroke-width="1.2"/><rect x="${x + 4}" y="${y - 1}" width="9" height="6" rx="3" fill="#2E5442"/><circle cx="${x + 8}" cy="${y + 2}" r="1.6" fill="#E0AE3A"/></g>`,
+  cash: (x, y) => `<g class="bd-prop"><rect x="${x - 13}" y="${y - 6}" width="25" height="14" rx="2.5" fill="#BFD9B7" stroke="#5E8A6E" stroke-width="1.4" transform="rotate(-8 ${x} ${y})"/><rect x="${x - 12}" y="${y - 9}" width="25" height="14" rx="2.5" fill="#DDEBD5" stroke="#5E8A6E" stroke-width="1.4"/><circle cx="${x + .5}" cy="${y - 2}" r="3.6" fill="none" stroke="#5E8A6E" stroke-width="1.2"/><text x="${x + .5}" y="${y - .6}" text-anchor="middle" font-size="4.2" font-weight="800" fill="#4E7D60" font-family="DM Sans, sans-serif">Rp</text></g>`,
+};
+const SPROUT = (x, y, dark) => `<g class="bd-sprout"><path d="M${x} ${y + 6} v-7" stroke="${dark ? '#A9D3B4' : '#5E8A6E'}" stroke-width="2.4" stroke-linecap="round"/><path class="bd-leaf" d="M${x} ${y} q-11 -9 -16 1 q10 4 16 -1z" fill="${dark ? '#B6DEC0' : '#7FAF8E'}" stroke="${dark ? '#7FB08F' : '#4E7D60'}" stroke-width="1.4"/><path class="bd-leaf r" d="M${x} ${y - 1} q10 -10 16 -1 q-9 5 -16 1z" fill="${dark ? '#D3EDD8' : '#9CC9A9'}" stroke="${dark ? '#7FB08F' : '#4E7D60'}" stroke-width="1.4"/></g>`;
 function buddySVG(kind, mood = 'idle') {
-  const b = BUDDIES[kind]; if (!b) return '';
-  const [fx, fy] = b.face, sh = `<ellipse cx="50" cy="95" rx="24" ry="3.6" fill="#000" opacity=".16"/>`;
-  const body = {
-    kepeng: `<defs><radialGradient id="gk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".6" stop-color="#F2C14E"/><stop offset="1" stop-color="#D99A2B"/></radialGradient></defs>
-      <path d="M30 86 q-6 6 0 8 M70 86 q6 6 0 8" stroke="#B98226" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <circle cx="50" cy="56" r="35" fill="url(#gk)" stroke="#C98A23" stroke-width="3"/><circle cx="50" cy="56" r="27" fill="none" stroke="#FFF1C4" stroke-width="2" opacity=".75"/>
-      <path d="M16 58 q-8 -2 -9 6 M84 58 q8 -2 9 6" stroke="#C98A23" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-      <ellipse cx="38" cy="34" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-25 38 34)"/>`,
-    tunas: `<defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9EBC8"/><stop offset="1" stop-color="#6FBF8E"/></linearGradient></defs>
-      <path d="M50 30 v-10" stroke="#5A9E72" stroke-width="3.5" stroke-linecap="round"/>
-      <path class="bd-leaf" d="M50 22 q-16 -12 -22 2 q14 6 22 -2z" fill="#7FCF95" stroke="#4E9268" stroke-width="2"/><path class="bd-leaf r" d="M50 20 q14 -14 22 -1 q-13 7 -22 1z" fill="#9BDCAB" stroke="#4E9268" stroke-width="2"/>
-      <path d="M14 66 q0 -36 36 -36 q36 0 36 36 q0 26 -36 26 q-36 0 -36 -26z" fill="url(#gt)" stroke="#55A070" stroke-width="3"/>
-      <ellipse cx="34" cy="45" rx="7" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 34 45)"/>`,
-    tetes: `<defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D6FF"/><stop offset="1" stop-color="#5E9BE6"/></linearGradient></defs>
-      <path d="M50 8 q10 16 26 34 q12 15 12 28 q0 22 -38 22 q-38 0 -38 -22 q0 -13 12 -28 q16 -18 26 -34z" fill="url(#gd)" stroke="#4C86CF" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M36 40 q-6 8 -7 16" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/>`,
-    kapas: `<defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEFF"/><stop offset="1" stop-color="#CDB6F2"/></linearGradient></defs>
-      <path d="M22 88 q-16 0 -16 -16 q0 -14 14 -16 q-2 -20 18 -22 q8 -16 26 -10 q16 6 14 22 q16 2 16 18 q0 24 -22 24z" fill="url(#gc)" stroke="#A48AD6" stroke-width="3" stroke-linejoin="round"/>
-      <ellipse cx="40" cy="38" rx="8" ry="4" fill="#fff" opacity=".8" transform="rotate(-20 40 38)"/>`,
-  }[kind];
-  return `<svg viewBox="0 0 100 100" class="bd-svg" aria-hidden="true">${sh}<g class="bd-body">${body}<g class="bd-face">${buddyFace(mood, fx, fy)}</g></g></svg>`;
+  const P = BPAL[kind]; if (!P) return '';
+  const g = `g_${kind}`, grad = `<defs><radialGradient id="${g}" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${P.a}"/><stop offset="1" stop-color="${P.b}"/></radialGradient></defs>`;
+  const blob = (d) => `<path d="${d}" fill="url(#${g})" stroke="${P.line}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const shine = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-28 ${x} ${y})"/>`;
+  const hold = (x, y, hw) => `<ellipse cx="${x - hw - .5}" cy="${y + 3}" rx="4.3" ry="5.4" fill="${P.arm}" stroke="${P.line}" stroke-width="1.6"/><ellipse cx="${x + hw + .5}" cy="${y + 1}" rx="4.3" ry="5.4" fill="${P.arm}" stroke="${P.line}" stroke-width="1.6"/>`;
+  const feet = `<ellipse cx="40" cy="91" rx="7" ry="3.6" fill="${P.arm}" stroke="${P.line}" stroke-width="1.6"/><ellipse cx="60" cy="91" rx="7" ry="3.6" fill="${P.arm}" stroke="${P.line}" stroke-width="1.6"/>`;
+  const MOCHI = 'M16 66 q-2 -40 34 -40 q36 0 34 40 q-1 24 -34 24 q-33 0 -34 -24z';
+  let body, face, prop;
+  if (kind === 'tunas') { body = blob(MOCHI) + shine(33, 42) + SPROUT(50, 26); face = [46, 52]; prop = PROPS.coin(62, 72, 12) + hold(62, 72, 12); }
+  else if (kind === 'pintar') { body = blob(MOCHI) + shine(33, 42) + SPROUT(50, 26); face = [44, 52]; prop = PROPS.chart(62, 73) + hold(62, 72, 12); }
+  else if (kind === 'kapas') { body = blob('M24 88 q-17 0 -17 -16 q0 -14 13 -16 q-1 -20 18 -22 q8 -15 25 -9 q15 6 13 21 q16 2 16 18 q0 24 -22 24z') + shine(38, 40) + SPROUT(52, 24); face = [48, 56]; prop = PROPS.heart(50, 76) + hold(50, 73, 10); }
+  else if (kind === 'tetes') { body = blob('M50 14 q10 16 25 33 q12 15 12 28 q0 17 -37 17 q-37 0 -37 -17 q0 -13 12 -28 q15 -17 25 -33z') + shine(37, 44) + SPROUT(56, 18); face = [46, 58]; prop = PROPS.wallet(63, 76) + hold(63, 75, 12); }
+  else if (kind === 'kepeng') { body = `<circle cx="50" cy="58" r="33" fill="url(#${g})" stroke="${P.line}" stroke-width="2.4"/><circle cx="50" cy="58" r="26" fill="none" stroke="#FFF1C4" stroke-width="1.8" opacity=".7"/>` + shine(36, 40) + SPROUT(50, 24); face = [45, 54]; prop = PROPS.coin(65, 74, 11) + hold(65, 74, 11); }
+  else { body = blob(MOCHI) + `<ellipse cx="34" cy="42" rx="7" ry="4" fill="#fff" opacity=".22" transform="rotate(-28 34 42)"/>` + SPROUT(50, 26, true); face = [46, 52]; prop = PROPS.cash(62, 74) + hold(62, 71, 12.5); }
+  const faceInk = kind === 'domi' ? '#0F1E16' : P.ink;
+  return `<svg viewBox="0 0 100 100" class="bd-svg" aria-hidden="true">${grad}<ellipse cx="50" cy="95" rx="25" ry="3.4" fill="#000" opacity=".14"/><g class="bd-body">${feet}${body}<g class="bd-face">${buddyFace(mood, face[0], face[1], faceInk)}</g>${prop}</g></svg>`;
 }
 const buddyName = () => S.settings.buddyName || (BUDDIES[S.settings.buddy] || {}).name || 'Teman';
-let buddyEl = null, buddyTimer = 0, buddyIdx = 0, buddyGreeted = false;
+const BUDDY_EMO = Object.fromEntries(Object.entries(BUDDIES).map(([k, b]) => [k, b.emo]));
+let buddyEl = null, buddyTimer = 0, buddyIdx = 0, buddyGreeted = false, buddyIdleT = 0;
 function buddyMood() { const h = new Date().getHours(); return h >= 22 || h < 5 ? 'sleepy' : 'idle'; }
+function placeBuddy() {
+  const p = S.settings.buddyPos;
+  if (!p) { buddyEl.style.left = ''; buddyEl.style.top = ''; buddyEl.style.bottom = ''; buddyEl.classList.remove('right', 'below'); return; }
+  const x = Math.min(innerWidth - 84, Math.max(6, p.x * innerWidth)), y = Math.min(innerHeight - 170, Math.max(60, p.y * innerHeight));
+  buddyEl.style.left = x + 'px'; buddyEl.style.top = y + 'px'; buddyEl.style.bottom = 'auto';
+  buddyEl.classList.toggle('right', x > innerWidth / 2); buddyEl.classList.toggle('below', y < 220);
+}
 function ensureBuddy() {
-  const on = !!BUDDIES[S.settings.buddy] && ['tx', 'dash'].includes(ui.tab);
+  const on = !!BUDDIES[S.settings.buddy] && ['tx', 'dash', 'ov'].includes(ui.tab);
   if (!on) { if (buddyEl) buddyEl.hidden = true; return; }
   if (!buddyEl) {
     buddyEl = document.createElement('div'); buddyEl.className = 'buddy';
-    buddyEl.innerHTML = `<div class="bd-bubble" role="status" aria-live="polite"></div><button class="bd-btn" aria-label="Ajak bicara temanmu"></button>`;
+    buddyEl.innerHTML = `<div class="bd-bubble" role="status" aria-live="polite"><span class="bd-text"></span><span class="bd-acts"></span></div><button class="bd-btn" aria-label="Temanmu. Ketuk untuk bicara, ketuk dua kali untuk berputar, tahan untuk dielus, geser untuk memindahkan"></button>`;
     document.body.appendChild(buddyEl);
-    buddyEl.querySelector('.bd-btn').onclick = () => buddyTalk();
+    wireBuddy(); addEventListener('resize', () => buddyEl && placeBuddy());
   }
-  buddyEl.hidden = false;
+  buddyEl.hidden = false; placeBuddy();
   const btn = buddyEl.querySelector('.bd-btn');
   if (btn.dataset.kind !== S.settings.buddy || !btn.innerHTML) { btn.dataset.kind = S.settings.buddy; btn.innerHTML = buddySVG(S.settings.buddy, buddyMood()); }
   if (!buddyGreeted) { buddyGreeted = true; setTimeout(() => buddyTalk(true), 1400); }
+  clearTimeout(buddyIdleT); buddyIdleT = setTimeout(buddyIdle, 9000);
 }
-function buddyReact(mood, text, ms = 4200) {
+function wireBuddy() {
+  const btn = buddyEl.querySelector('.bd-btn');
+  let sx = 0, sy = 0, ox = 0, oy = 0, drag = false, down = false, press = 0, lastTap = 0, tapT = 0;
+  btn.addEventListener('pointerdown', e => {
+    down = true; drag = false; sx = e.clientX; sy = e.clientY;
+    const r = buddyEl.getBoundingClientRect(); ox = sx - r.left; oy = sy - r.top;
+    try { btn.setPointerCapture(e.pointerId); } catch {}
+    press = setTimeout(() => { if (down && !drag) { down = false; buddyPet(); } }, 550);
+  });
+  btn.addEventListener('pointermove', e => {
+    if (!down) return;
+    if (!drag && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) { drag = true; clearTimeout(press); buddyEl.classList.add('dragging'); buddyEl.querySelector('.bd-bubble').classList.remove('on'); }
+    if (drag) { e.preventDefault(); buddyEl.style.left = (e.clientX - ox) + 'px'; buddyEl.style.top = (e.clientY - oy) + 'px'; buddyEl.style.bottom = 'auto'; }
+  });
+  const up = e => {
+    clearTimeout(press);
+    if (!down) return; down = false;
+    if (drag) {
+      buddyEl.classList.remove('dragging');
+      const r = buddyEl.getBoundingClientRect();
+      S.settings.buddyPos = {x: r.left / innerWidth, y: r.top / innerHeight}; persist(); placeBuddy();
+      buddyReact('happy', 'Wiii! Aku tinggal di sini ya.', 2200);
+      return;
+    }
+    const now = Date.now();
+    if (now - lastTap < 320) { clearTimeout(tapT); lastTap = 0; buddySpin(); }
+    else { lastTap = now; tapT = setTimeout(() => buddyTalk(), 300); }
+  };
+  btn.addEventListener('pointerup', up); btn.addEventListener('pointercancel', () => { clearTimeout(press); down = false; buddyEl.classList.remove('dragging'); });
+  btn.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, {passive: false});
+  buddyEl.querySelector('.bd-bubble').addEventListener('click', e => {
+    const a = e.target.closest('[data-bda]');
+    if (!a) { buddyEl.querySelector('.bd-bubble').classList.remove('on'); return; }
+    buddyEl.querySelector('.bd-bubble').classList.remove('on');
+    const k = a.dataset.bda;
+    if (k === 'add') txSheet(null, 'expense');
+    else if (k === 'bills') billsSheet();
+    else if (k === 'debts') { ui.tab = 'acct'; ui.acct = 'debt'; render(); }
+    else if (k === 'budget') { ui.tab = 'dash'; render(); }
+    else if (k === 'goals') goalsSheet();
+  });
+}
+function buddyReact(mood, text, ms = 4200, action) {
   if (!buddyEl || buddyEl.hidden || !BUDDIES[S.settings.buddy]) return false;
   const btn = buddyEl.querySelector('.bd-btn'), bub = buddyEl.querySelector('.bd-bubble');
   btn.innerHTML = buddySVG(S.settings.buddy, mood);
-  btn.classList.remove('jump', 'shake'); void btn.offsetWidth; btn.classList.add(mood === 'worried' ? 'shake' : 'jump');
-  bub.textContent = text; bub.classList.add('on');
+  btn.classList.remove('jump', 'shake', 'spin'); void btn.offsetWidth; btn.classList.add(mood === 'worried' ? 'shake' : 'jump');
+  bub.querySelector('.bd-text').textContent = text;
+  bub.querySelector('.bd-acts').innerHTML = action ? `<button data-bda="${action[0]}">${action[1]}</button>` : '';
+  bub.classList.add('on');
   clearTimeout(buddyTimer);
-  buddyTimer = setTimeout(() => { bub.classList.remove('on'); btn.innerHTML = buddySVG(S.settings.buddy, buddyMood()); }, ms);
+  buddyTimer = setTimeout(() => { bub.classList.remove('on'); btn.innerHTML = buddySVG(S.settings.buddy, buddyMood()); }, action ? ms + 2500 : ms);
   return true;
 }
-function buddyLines() {
-  const t = today(), now = new Date(), h = now.getHours(), nm = 'Halo';
-  const lines = [], soonLim = isoDay(new Date(Date.now() + 3 * 864e5));
+function buddySpin() {
+  const btn = buddyEl.querySelector('.bd-btn');
+  btn.innerHTML = buddySVG(S.settings.buddy, 'happy');
+  btn.classList.remove('jump', 'shake', 'spin'); void btn.offsetWidth; btn.classList.add('spin');
+  if (typeof feel === 'function') feel('toggle');
+  const lines = ['Wheee! Pusing tapi seru.', 'Satu putaran untuk semangatmu!', 'Hehe, lagi dong!'];
+  setTimeout(() => buddyReact('happy', lines[Math.floor(Math.random() * lines.length)], 2600), 650);
+}
+function buddyPet() {
+  if (typeof feel === 'function') feel('success');
+  for (let i = 0; i < 5; i++) {
+    const h = document.createElement('span'); h.className = 'bd-heart'; h.textContent = '♥';
+    const r = buddyEl.getBoundingClientRect();
+    h.style.left = (r.left + 20 + Math.random() * 40) + 'px'; h.style.top = (r.top + 10) + 'px'; h.style.animationDelay = (i * 90) + 'ms';
+    document.body.appendChild(h); setTimeout(() => h.remove(), 1600);
+  }
+  buddyReact('happy', ['Hehe, geli!', 'Makasih sudah dielus.', 'Aku senang kamu di sini.'][Math.floor(Math.random() * 3)], 2600);
+}
+function buddyIdle() {
+  if (!buddyEl || buddyEl.hidden || document.querySelector('#layer .sheet, .ob, .tour, .ach-pop')) { buddyIdleT = setTimeout(buddyIdle, 12000); return; }
+  const t = today(), h = new Date().getHours(), last = S.settings.buddyNudgeAt || 0;
+  // ask to record when nothing has been noted today
+  if (!S.tx.some(x => x.date === t) && h >= 9 && Date.now() - last > 3 * 3600e3) {
+    S.settings.buddyNudgeAt = Date.now(); persist();
+    buddyReact('idle', `Hari ini belum ada catatan. Mau catat sekarang? Cuma lima detik.`, 6000, ['add', 'Catat sekarang']);
+  } else {
+    const btn = buddyEl.querySelector('.bd-btn');
+    btn.classList.remove('jump', 'shake', 'spin', 'peek'); void btn.offsetWidth; btn.classList.add(Math.random() < .5 ? 'peek' : 'jump');
+  }
+  buddyIdleT = setTimeout(buddyIdle, 25000 + Math.random() * 20000);
+}
+function buddyNotes() {
+  // the same things the bell shows, written in the companion's voice, each with an action
+  const t = today(), h = new Date().getHours(), out = [], soonLim = isoDay(new Date(Date.now() + 3 * 864e5));
   S.debts.filter(d => !d.paid && d.due && d.due <= soonLim).forEach(d => {
     const days = Math.round((new Date(d.due + 'T00:00') - new Date(t + 'T00:00')) / 864e5);
     const when = days < 0 ? `sudah lewat ${-days} hari` : days === 0 ? 'jatuh tempo hari ini' : `jatuh tempo ${days} hari lagi`;
-    lines.push(['worried', d.kind === 'borrowed' ? `Utangmu ke ${d.person} ${when}. Yuk dilunasi.` : `Jangan lupa tagih ${d.person}, ${when}.`]);
+    out.push({mood:'worried', icon:'🤝', text: d.kind === 'borrowed' ? `Utangmu ke ${d.person} (${rp(d.amount)}) ${when}. Yuk dilunasi.` : `Jangan lupa tagih ${d.person} (${rp(d.amount)}), ${when}.`, act:['debts', 'Lihat utang']});
   });
-  upcomingBills().filter(x => x.due <= soonLim).slice(0, 2).forEach(x => lines.push(['worried', `Tagihan ${x.b.name} ${x.due < t ? 'sudah lewat' : 'sebentar lagi'}. Sudah dibayar?`]));
-  const over = Object.keys(S.budgets).filter(id => catSpent(id, ymOf(t)) > S.budgets[id]);
-  if (over.length) lines.push(['worried', `Budget ${cat(over[0]).name} sudah terlewati. Pelan-pelan dulu ya.`]);
-  const todayTx = S.tx.some(x => x.date === t), st = streakDays();
-  if (!todayTx && h >= 17) lines.push(['idle', 'Belum ada catatan hari ini. Catat sebentar, yuk!']);
-  if (st >= 2) lines.push(['happy', `${st} hari beruntun mencatat. Aku bangga!`]);
-  if (h >= 22 || h < 5) lines.push(['sleepy', 'Sudah malam. Istirahat dulu, besok lanjut lagi.']);
+  upcomingBills().filter(x => x.due <= soonLim).forEach(x => out.push({mood:'worried', icon:'🧾', text:`Tagihan ${x.b.name} (${rp(x.b.amount)}) ${x.due < t ? 'sudah lewat jatuh tempo' : x.due === t ? 'jatuh tempo hari ini' : 'sebentar lagi jatuh tempo'}. Sudah dibayar?`, act:['bills', 'Bayar tagihan']}));
+  Object.keys(S.budgets).filter(id => catSpent(id, ymOf(t)) > S.budgets[id]).forEach(id => out.push({mood:'worried', icon:'🎯', text:`Budget ${cat(id).name} sudah terlewati ${rp(catSpent(id, ymOf(t)) - S.budgets[id])}. Pelan-pelan dulu ya.`, act:['budget', 'Lihat budget']}));
+  if (!S.tx.some(x => x.date === t)) out.push({mood:'idle', icon:'✍️', text:'Belum ada catatan hari ini. Catat sebentar, yuk!', act:['add', 'Catat sekarang']});
+  const st = streakDays(); if (st >= 2) out.push({mood:'happy', icon:'🔥', text:`${st} hari beruntun mencatat. Aku bangga!`});
+  S.goals.forEach(g => { const p = g.target ? Math.round(Math.min(100, goalTotal(g) / g.target * 100)) : 0; if (p < 100) out.push({mood:'happy', icon:g.emoji || '🐷', text:`Target ${g.name} sudah ${p}%. Mau setor sedikit hari ini?`, act:['goals', 'Setor']}); });
+  if (h >= 22 || h < 5) out.push({mood:'sleepy', icon:'🌙', text:'Sudah malam. Istirahat dulu, besok lanjut lagi.'});
+  return out;
+}
+function buddyLines() {
+  const notes = buddyNotes(), h = new Date().getHours();
   const greet = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
-  lines.push(['happy', `${greet}! Aku ${buddyName()}, siap menemanimu hari ini.`]);
-  if (S.goals.length) { const g = S.goals[0]; lines.push(['happy', `Target ${g.name} sudah ${Math.round(Math.min(100, goalTotal(g) / g.target * 100))}%. Semangat!`]); }
-  lines.push(['idle', 'Ketuk + kapan saja untuk mencatat. Cuma lima detik.'], ['happy', 'Tidak apa-apa pelan, yang penting konsisten.']);
-  return lines;
+  const extra = [{mood:'happy', text:`${greet}! Aku ${buddyName()}, siap menemanimu hari ini.`}, {mood:'idle', text:'Ketuk dua kali, aku bisa berputar. Tahan, aku suka dielus. Geser untuk memindahkanku.'}, {mood:'happy', text:'Tidak apa-apa pelan, yang penting konsisten.'}];
+  return notes.concat(extra);
 }
 function buddyTalk(first) {
-  const lines = buddyLines();
-  const [mood, text] = first ? lines[0] : lines[buddyIdx++ % lines.length];
-  buddyReact(mood, text, 5200);
+  const lines = buddyLines(), l = first ? lines[0] : lines[buddyIdx++ % lines.length];
+  buddyReact(l.mood, l.text, 5200, l.act);
+}
+function notifSheet() {
+  const notes = buddyNotes(), kind = S.settings.buddy;
+  sheet(`<div class="nt-head">${kind ? `<span class="nt-bd">${buddySVG(kind, notes.some(n => n.mood === 'worried') ? 'worried' : 'happy')}</span>` : ''}<div><h3 style="margin:0">Notifikasi</h3><div class="muted" style="font-size:13.5px">${kind ? `${esc(buddyName())} merangkum hal yang perlu kamu tahu` : 'Hal yang perlu kamu tahu hari ini'}</div></div></div>
+    ${notes.length ? notes.map(n => `<div class="nt-row"><span class="nt-ic">${n.icon}</span><span class="nt-t">${esc(n.text)}</span>${n.act ? `<button class="nt-act" data-bda2="${n.act[0]}">${n.act[1]}</button>` : ''}</div>`).join('') : `<div class="empty3" style="padding-top:10px"><b>Semua aman</b><span>Tidak ada tagihan, utang, atau budget yang perlu diperhatikan.</span></div>`}
+    <button class="btn sec" data-act="reminders" style="margin-top:14px">${LI.cal.replace('<svg', '<svg style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Atur pengingat di kalender HP</button>`, root => {
+    root.querySelectorAll('[data-bda2]').forEach(b => b.onclick = () => {
+      const k = b.dataset.bda2; closeSheet();
+      if (k === 'add') txSheet(null, 'expense'); else if (k === 'bills') billsSheet(); else if (k === 'goals') goalsSheet();
+      else if (k === 'debts') { ui.tab = 'acct'; ui.acct = 'debt'; render(); } else if (k === 'budget') { ui.tab = 'dash'; render(); }
+    });
+  });
 }
 function buddySheet() {
   const cur = S.settings.buddy;
-  sheet(`<h3>Teman Dompetku</h3><p class="muted" style="margin:-6px 0 12px;font-size:14px">Pilih teman yang menemanimu mencatat. Dia akan menyapa, mengingatkan tagihan dan utang, serta ikut senang saat kamu konsisten.</p>
-    <div class="bd-grid">${Object.entries(BUDDIES).map(([k, b]) => `<button class="bd-pick ${cur === k ? 'on' : ''}" data-bd="${k}"><span class="bd-prev">${buddySVG(k, cur === k ? 'happy' : 'idle')}</span><b>${b.name}</b><span>${b.line}</span></button>`).join('')}</div>
-    <div class="field"><label for="bd-n">Panggil dia</label><input id="bd-n" class="inp" maxlength="16" placeholder="${esc((BUDDIES[cur] || BUDDIES.kepeng).name)}" value="${esc(S.settings.buddyName || '')}"></div>
-    <button class="btn" id="bd-save">Simpan</button>
+  let pick = BUDDIES[cur] ? cur : 'tunas';
+  sheet(`<h3>Pilih karaktermu</h3><p class="muted" style="margin:-6px 0 10px;font-size:14px">Teman keuanganmu, dengan gaya yang paling kamu suka.</p>
+    <div class="bd-hero"><span class="bd-big"></span><div><b class="bd-hn"></b><span class="bd-hl"></span></div></div>
+    <div class="bd-grid3">${Object.entries(BUDDIES).map(([k, b]) => `<button class="bd-pick" data-bd="${k}"><span class="bd-ck">${I.check}</span><span class="bd-prev"></span><b>${b.name}</b></button>`).join('')}</div>
+    <div class="field"><label for="bd-n">Panggil dia</label><input id="bd-n" class="inp" maxlength="16" value="${esc(S.settings.buddyName || '')}"></div>
+    <button class="btn" id="bd-save">Lanjut dengan karakter ini</button>
     <button class="btn ghost" id="bd-off" style="color:var(--muted)">${cur ? 'Tanpa teman' : 'Nanti saja'}</button>`, root => {
-    let pick = cur || 'kepeng';
-    const mark = () => root.querySelectorAll('[data-bd]').forEach(b => { const on = b.dataset.bd === pick; b.classList.toggle('on', on); b.querySelector('.bd-prev').innerHTML = buddySVG(b.dataset.bd, on ? 'happy' : 'idle'); });
+    const mark = () => {
+      root.querySelectorAll('[data-bd]').forEach(b => { const on = b.dataset.bd === pick; b.classList.toggle('on', on); b.querySelector('.bd-prev').innerHTML = buddySVG(b.dataset.bd, on ? 'happy' : 'idle'); });
+      const big = root.querySelector('.bd-big'); big.innerHTML = buddySVG(pick, 'happy'); big.classList.remove('jump'); void big.offsetWidth; big.classList.add('jump');
+      root.querySelector('.bd-hn').textContent = BUDDIES[pick].name; root.querySelector('.bd-hl').textContent = BUDDIES[pick].line;
+      root.querySelector('#bd-n').placeholder = BUDDIES[pick].name;
+    };
     mark();
-    root.querySelectorAll('[data-bd]').forEach(b => b.onclick = () => { pick = b.dataset.bd; mark(); root.querySelector('#bd-n').placeholder = BUDDIES[pick].name; });
+    root.querySelectorAll('[data-bd]').forEach(b => b.onclick = () => { pick = b.dataset.bd; mark(); });
     root.querySelector('#bd-save').onclick = () => {
+      if (S.settings.buddy !== pick && S.settings.buddyName && !root.querySelector('#bd-n').value.trim()) S.settings.buddyName = '';
       S.settings.buddy = pick; S.settings.buddyName = root.querySelector('#bd-n').value.trim(); persist(); closeSheet();
       ui.tab = ui.tab === 'set' ? 'tx' : ui.tab; buddyGreeted = true; render();
-      setTimeout(() => buddyReact('happy', `Hai! Aku ${buddyName()}. Mulai sekarang aku temani ya.`, 5200), 350);
+      setTimeout(() => buddyReact('happy', `Hai! Aku ${buddyName()}. ${BUDDIES[pick].line}`, 5200), 350);
     };
     root.querySelector('#bd-off').onclick = () => { S.settings.buddy = null; persist(); closeSheet(); render(); };
   });
@@ -3187,6 +3380,7 @@ document.addEventListener('click', e => {
   else if (a === 'editdebt') debtSheet(S.debts.find(x => x.id === b.dataset.id));
   else if (a === 'payday') paydaySheet();
   else if (a === 'buddy') buddySheet();
+  else if (a === 'notif') notifSheet();
   else if (a === 'clearwallet') { ui.wallet = 'all'; render(); }
   else if (a === 'walletTx') { ui.wallet = b.dataset.id; ui.tab = 'tx'; ui.month = ymOf(today()); closeSheet(); render(); scrollTo(0, 0); }
   else if (a === 'reminders') reminderSheet();
