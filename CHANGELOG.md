@@ -1,5 +1,9 @@
 # Catatan perubahan Dompetku
 
+## v28
+
+- Ikon Teman Dompetku di Pengaturan sekarang tampil penuh.
+
 ## v27
 
 - Memilih teman sekarang wajib. Pengguna baru memilihnya di tutorial (langkah ini tidak bisa dilewati), dan pengguna lama langsung diminta memilih setelah update.
